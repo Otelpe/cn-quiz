@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>计网刷题 · 计算机网络题库</title>
+<style>
+:root{
+  --bg:#14161a; --panel:#1c1f25; --panel2:#23272f; --line:#2f343e; --line2:#3b414c;
+  --text:#e7e3da; --dim:#9aa0aa; --faint:#6c727c;
+  --accent:#e8a33d; --accent-ink:#1a1408; --accent-soft:rgba(232,163,61,.14);
+  --jade:#4fb8a0; --jade-soft:rgba(79,184,160,.14);
+  --ok:#5fbf7f; --ok-soft:rgba(95,191,127,.14);
+  --bad:#e0625f; --bad-soft:rgba(224,98,95,.14);
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.28);
+  --radius:14px;
+  --mono:ui-monospace,"SF Mono",Consolas,"Cascadia Mono","Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","WenQuanYi Micro Hei",sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#f5f2ea; --panel:#ffffff; --panel2:#f1ede3; --line:#e2dccd; --line2:#cfc7b4;
+  --text:#22252a; --dim:#666c75; --faint:#8b9099;
+  --accent:#c0650f; --accent-ink:#fff8ee; --accent-soft:rgba(192,101,15,.10);
+  --jade:#17806a; --jade-soft:rgba(23,128,106,.10);
+  --ok:#2f8f55; --ok-soft:rgba(47,143,85,.10);
+  --bad:#c2413c; --bad-soft:rgba(194,65,60,.10);
+  --shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 6px 18px rgba(60,45,20,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  font-size:16px; line-height:1.65; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:40; background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--accent),#d9772a);
+  color:var(--accent-ink);display:grid;place-items:center;
+  font-weight:800;font-size:18px;letter-spacing:0;
+}
+.brand b{font-size:17px;font-weight:700;white-space:nowrap}
+.brand span{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.iconbtn{
+  height:36px;min-width:36px;padding:0 10px;border-radius:10px;
+  border:1px solid var(--line);background:var(--panel);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13px;color:var(--dim);
+}
+.iconbtn:hover{border-color:var(--line2);color:var(--text)}
+.iconbtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- tabs ---------- */
+.tabs{border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{
+  padding:11px 14px;font-size:14px;color:var(--dim);white-space:nowrap;
+  border-bottom:2px solid transparent;margin-bottom:-1px;
+}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.bottombar{display:none}
+
+main{padding:22px 0 40px}
+.view{display:none}
+.view.on{display:block}
+h2.sec{font-size:15px;font-weight:700;margin:26px 0 12px;letter-spacing:.02em}
+h2.sec:first-child{margin-top:4px}
+.muted{color:var(--dim)}
+.small{font-size:13px}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px;
+}
+.grid{display:grid;gap:14px}
+.grid.chs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .k{font-size:12px;color:var(--dim)}
+.stat .v{font-size:24px;font-weight:700;font-family:var(--mono);line-height:1.3}
+.stat .v small{font-size:13px;color:var(--dim);font-weight:500}
+
+.bar{height:6px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.bar.jade i{background:var(--jade)}
+
+/* chapter card */
+.chcard .top{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.chcard .no{font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid var(--line2);border-radius:6px;padding:1px 6px}
+.chcard h3{margin:0;font-size:16px;font-weight:700}
+.chcard .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin:8px 0 6px}
+.chcard .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+/* buttons */
+.btn{
+  height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--panel2);font-size:14px;display:inline-flex;align-items:center;gap:6px;
+  justify-content:center;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn.primary:hover{filter:brightness(1.06);color:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.btn.sm{height:32px;padding:0 10px;font-size:13px;border-radius:8px}
+.modes{display:flex;gap:10px;flex-wrap:wrap}
+.modes .btn{flex:1 1 150px;height:46px}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:12px;line-height:1;padding:5px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--dim)}
+.tag.t{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.tag.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.tag.bad{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.qpos{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--dim)}
+.qmode{font-size:13px;color:var(--dim);margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qtext{font-size:18px;line-height:1.7;margin:6px 0 16px;word-break:break-word}
+.opts{display:grid;gap:9px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;width:100%;
+  padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);
+  font-size:15.5px;line-height:1.6;
+}
+.opt:hover{border-color:var(--line2)}
+.opt .key{
+  flex:none;width:24px;height:24px;border-radius:7px;border:1px solid var(--line2);
+  display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:1px;
+}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .key{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .key{background:var(--ok);border-color:var(--ok);color:#06140b;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:700}
+.opt.lock{cursor:default}
+.qacts{display:flex;gap:10px;margin-top:18px;align-items:center;flex-wrap:wrap}
+.qacts .sp{flex:1}
+.kbd{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:14px}
+
+/* fill blanks */
+.slot{
+  display:inline-flex;align-items:center;min-width:96px;min-height:32px;padding:2px 10px;margin:0 3px;
+  border:1px dashed var(--line2);border-radius:8px;background:var(--panel2);
+  font-size:15px;color:var(--dim);vertical-align:middle;
+}
+.slot.filled{border-style:solid;border-color:var(--accent);color:var(--text);background:var(--accent-soft)}
+.slot.right{border-color:var(--ok);background:var(--ok-soft);color:var(--text)}
+.slot.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--text)}
+.slot.big{display:flex;width:100%;margin:6px 0;text-align:left;line-height:1.55;padding:8px 12px}
+.bank{display:grid;gap:8px;margin-top:14px}
+.bank .lbl{font-size:13px;color:var(--dim)}
+.chip{
+  display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--panel2);font-size:15px;line-height:1.55;width:100%;
+}
+.chip:hover{border-color:var(--line2)}
+.chip.used{opacity:.38}
+.chip .key{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;border:1px solid var(--line);background:var(--panel2)}
+.fb.ok{border-color:var(--ok);background:var(--ok-soft)}
+.fb.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fb .res{font-weight:700;font-size:15px;margin-bottom:6px}
+.fb.ok .res{color:var(--ok)}
+.fb.bad .res{color:var(--bad)}
+.fb .ans{font-size:14.5px}
+.fb .exp{font-size:14px;color:var(--dim);margin-top:6px}
+.empty{text-align:center;padding:46px 16px;color:var(--dim)}
+.empty b{display:block;font-size:17px;color:var(--text);margin-bottom:6px}
+
+/* ---------- lists (wrong / fav / search) ---------- */
+.item{padding:15px 16px}
+.item + .item{margin-top:10px}
+.item .hd{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.item .q{font-size:15.5px;line-height:1.65}
+.item .a{font-size:14px;color:var(--dim);margin-top:6px}
+.item .a b{color:var(--jade);font-weight:600}
+.item .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rowhead{display:flex;align-items:center;gap:10px;margin:20px 0 10px;flex-wrap:wrap}
+.rowhead h3{margin:0;font-size:15px}
+.rowhead .sp{flex:1}
+.hl{background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:0 2px}
+
+/* ---------- search ---------- */
+.searchbar{display:flex;gap:10px}
+.input{
+  flex:1;height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line2);
+  background:var(--panel);font-size:16px;outline:none;min-width:0;
+}
+.input:focus{border-color:var(--accent)}
+
+/* ---------- subnet ---------- */
+.subq{font-family:var(--mono);font-size:18px;font-weight:700;margin:4px 0 12px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.field label{display:block;font-size:13px;color:var(--dim);margin-bottom:5px}
+.field input{
+  width:100%;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--panel2);font-family:var(--mono);font-size:15px;outline:none;
+}
+.field input:focus{border-color:var(--accent)}
+.field input:disabled{opacity:1;color:var(--text);-webkit-text-fill-color:var(--text);cursor:default}
+.field.good input{border-color:var(--ok);background:var(--ok-soft)}
+.field.bad input{border-color:var(--bad);background:var(--bad-soft)}
+.field .fix{font-size:12.5px;margin-top:4px;color:var(--dim);font-family:var(--mono);min-height:18px}
+.field.bad .fix{color:var(--bad)}
+.field.good .fix{color:var(--ok)}
+.steps{margin:14px 0 0;padding-left:20px;font-size:14px;color:var(--dim);line-height:1.8}
+.steps li b{color:var(--text);font-weight:600}
+.bits{font-family:var(--mono);font-size:12.5px;line-height:1.7;margin-top:10px;color:var(--dim);word-break:break-all}
+.bits .n{color:var(--accent)}
+.bits .h{color:var(--jade)}
+.score{font-family:var(--mono);font-size:13px;color:var(--dim)}
+
+/* ---------- reference ---------- */
+.refgrid{display:grid;gap:14px}
+.ref h3{margin:0 0 10px;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.ref h3::before{content:"";width:4px;height:15px;border-radius:2px;background:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel2);font-weight:600;white-space:nowrap}
+td.mono,th.mono{font-family:var(--mono)}
+.ref ul{margin:0;padding-left:19px;font-size:14.5px;line-height:1.85}
+.ref .kv{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;font-size:14.5px}
+.ref .kv b{color:var(--accent);font-weight:600}
+.ref .seq{font-family:var(--mono);font-size:14px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin:8px 0;word-break:break-all}
+.tblwrap{overflow-x:auto}
+
+/* ---------- modal ---------- */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.mask.on{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line2);border-radius:16px;max-width:460px;width:100%;padding:20px}
+.modal h3{margin:0 0 8px;font-size:16px}
+.modal p{margin:0 0 14px;font-size:14px;color:var(--dim)}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:var(--panel2);border:1px solid var(--line2);color:var(--text);padding:9px 16px;
+  border-radius:99px;font-size:14px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.toast.on{opacity:1}
+
+/* ---------- mobile ---------- */
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .wrap{padding:0 14px}
+  .brand span{display:none}
+  .tabs{display:none}
+  .bottombar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:var(--panel);border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .bottombar button{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    height:58px;font-size:11.5px;color:var(--dim);
+  }
+  .bottombar button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .bottombar button.on{color:var(--accent)}
+  .grid.chs{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fields{grid-template-columns:1fr}
+  .qtext{font-size:17px}
+  .card{padding:15px}
+  .qacts .btn{flex:1}
+  .modes .btn{flex:1 1 44%}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">网</div>
+      <b>计网刷题</b>
+      <span id="brandSub">计算机网络 · 题库</span>
+    </div>
+    <div class="top-actions">
+      <button class="iconbtn" data-act="go-search" title="搜索题目" aria-label="搜索题目">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+      <button class="iconbtn" data-act="backup" title="导出 / 导入进度" aria-label="备份进度">
+        <svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>
+      </button>
+      <button class="iconbtn" data-act="theme" title="切换深色 / 浅色" aria-label="切换主题">
+        <svg viewBox="0 0 24 24" id="themeIcon"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="主导航"><div class="wrap" id="tabs"></div></nav>
+<main>
+  <div class="wrap">
+    <section class="view" id="v-home"></section>
+    <section class="view" id="v-quiz"></section>
+    <section class="view" id="v-wrong"></section>
+    <section class="view" id="v-fav"></section>
+    <section class="view" id="v-subnet"></section>
+    <section class="view" id="v-ref"></section>
+    <section class="view" id="v-search"></section>
+  </div>
+</main>
+<nav class="bottombar" id="bbar" aria-label="底部导航"></nav>
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script id="bank" type="application/json">[{"ch":"ch1","t":"s","q":"在 OSI 七层模型中，哪一层负责处理逻辑地址和路径选择？","o":["物理层","数据链路层","网络层","传输层"],"a":["网络层"],"e":"网络层负责逻辑寻址（IP 地址）和路由选择，实现不同网络之间的分组转发。","id":1},{"ch":"ch1","t":"s","q":"下列哪个协议不属于 TCP/IP 模型的应用层？","o":["HTTP","FTP","IP","SMTP"],"a":["IP"],"e":"IP 属于 TCP/IP 模型的网际层（网络层），HTTP、FTP、SMTP 都是应用层协议。","id":2},{"ch":"ch1","t":"s","q":"关于 TCP/IP 模型与 OSI 参考模型的对比，以下说法正确的是？","o":["TCP/IP 模型的网络接口层对应 OSI 的物理层和数据链路层，但不包括网络层","OSI 模型在实际网络通信中被广泛使用，而 TCP/IP 模型仅用于理论教学","TCP/IP 模型有七层，OSI 模型有四层","TCP/IP 模型的应用层涵盖了 OSI 模型中的应用层、表示层和会话层的功能"],"a":["TCP/IP 模型的应用层涵盖了 OSI 模型中的应用层、表示层和会话层的功能"],"e":"TCP/IP 四层：网络接口层、网际层、传输层、应用层。其应用层对应 OSI 的应用层、表示层、会话层。","id":3},{"ch":"ch1","t":"s","q":"关于计算机网络中“带宽”的定义，以下说法正确的是？","o":["带宽是指网络中实际传输的数据量，单位通常为字节每秒（B/s）","带宽是衡量网络延迟的重要指标，数值越小表示网络越快","带宽与吞吐量完全等价，可以互换使用","带宽是指通信链路所能传输数据的最大速率，单位通常为比特每秒（bps）"],"a":["带宽是指通信链路所能传输数据的最大速率，单位通常为比特每秒（bps）"],"e":"带宽描述链路的最高传输能力（bps），吞吐量才是实际传输速率，时延才是延迟指标。","id":4},{"ch":"ch1","t":"s","q":"关于网络协议的基本概念，以下描述正确的是？","o":["网络协议仅用于定义物理连接方式","网络协议规定了通信双方数据交换的格式、时序和错误处理机制","网络协议只在应用层起作用","网络协议是硬件设备之间的专属约定，与软件无关"],"a":["网络协议规定了通信双方数据交换的格式、时序和错误处理机制"],"e":"协议三要素：语法（格式）、语义（动作与应答）、同步（时序）。","id":5},{"ch":"ch1","t":"s","q":"关于常见网络拓扑结构的描述，以下哪项是正确的？","o":["网状拓扑结构仅用于广域网，不能用于局域网环境","总线型任意时刻可有多台设备同时发送","环型拓扑结构具有高可靠性，因为数据可以在两个方向上传输","星型拓扑结构中，所有节点都连接到一个中心节点，中心节点故障会导致整个网络瘫痪"],"a":["星型拓扑结构中，所有节点都连接到一个中心节点，中心节点故障会导致整个网络瘫痪"],"e":"星型拓扑的中心节点是全网瓶颈和单点故障；总线型所有设备共享一条通信线路，任意时刻只能有一台设备发送，选项中“可多台同时发送”的说法错误。","id":6},{"ch":"ch1","t":"s","q":"关于 OSI 参考模型中各层功能的描述，以下哪项是正确的？","o":["网络层的主要功能是提供端到端的可靠数据传输服务","数据链路层负责路径选择和逻辑寻址","会话层负责将数据封装成帧并在物理链路上传输","传输层负责提供端到端的通信，并确保数据的完整性和可靠性"],"a":["传输层负责提供端到端的通信，并确保数据的完整性和可靠性"],"e":"端到端是传输层；路径选择是网络层；成帧是数据链路层。","id":7},{"ch":"ch1","t":"s","q":"关于数据在网络协议栈中的封装过程，以下说法正确的是？","o":["数据在传输层被封装成比特流","应用层直接将用户数据发送到物理链路","物理层负责将数据封装为数据帧","网络层将传输层的数据封装成分组（Packet）"],"a":["网络层将传输层的数据封装成分组（Packet）"],"e":"物理层传比特流；数据链路层成帧；传输层成报文段；网络层成分组。","id":8},{"ch":"ch1","t":"s","q":"关于网络协议分层交互中数据封装过程的描述，以下哪项是正确的？","o":["接收端在物理层完成解封装后才把数据交给用户","数据在发送端从物理层开始逐层向上封装","发送端的数据封装顺序是从应用层到物理层依次添加各层头部信息","每一层在封装时都会修改上层数据的内容以适配本层协议"],"a":["发送端的数据封装顺序是从应用层到物理层依次添加各层头部信息"],"e":"发送方自上而下封装加头部，接收方自下而上解封装去头部。","id":9},{"ch":"ch1","t":"s","q":"关于计算机网络的发展历史与基本定义，以下说法正确的是？","o":["计算机网络最初是为了实现电子邮件传输而设计的。","计算机网络的定义仅包括硬件设备之间的物理连接。","现代计算机网络完全基于 ISO/OSI 参考模型构建。","ARPANET 是第一个实现分组交换技术的广域网，奠定了现代互联网的基础。"],"a":["ARPANET 是第一个实现分组交换技术的广域网，奠定了现代互联网的基础。"],"e":"ARPANET（1969）采用分组交换，是 Internet 的前身。","id":10},{"ch":"ch1","t":"s","q":"在 TCP/IP 模型的数据封装过程中，以下关于各层添加信息的描述正确的是？","o":["网络层添加 IP 地址，数据链路层添加端口号","应用层添加 MAC 地址，传输层添加端口号","物理层添加 IP 地址，传输层添加 MAC 地址","传输层添加端口号，网络层添加 IP 地址，数据链路层添加 MAC 地址"],"a":["传输层添加端口号，网络层添加 IP 地址，数据链路层添加 MAC 地址"],"e":"端口号标识进程（传输层），IP 地址标识主机/网络（网络层），MAC 地址标识网卡（链路层）。","id":11},{"ch":"ch1","t":"s","q":"OSI/RM 参考模型的七层协议中低三层是？","o":["逻辑层、发送层、接收层","表示层、传输层、物理层","会话层、总线层、网络层","物理层、数据链路层、网络层"],"a":["物理层、数据链路层、网络层"],"e":"低三层负责数据通信（通信子网），高四层负责数据处理（资源子网）。","id":12},{"ch":"ch1","t":"s","q":"计算机连网最主要的目的（计算机网络的目标）是？","o":["集中计算","方便通信","查找信息","资源共享"],"a":["资源共享"],"e":"资源共享（软件、硬件、数据）是计算机网络最主要的目标；集中计算不是其突出优点。","id":13},{"ch":"ch1","t":"s","q":"局域网和广域网是按照什么对网络进行分类的？","o":["地理覆盖范围","传输速率","传输技术","使用对象"],"a":["地理覆盖范围"],"e":"按覆盖范围：LAN（局域网）、MAN（城域网）、WAN（广域网）。","id":14},{"ch":"ch1","t":"s","q":"PDU 的中文全称是？","o":["协议数据单元","服务数据单元","存储数据单元","接口数据单元"],"a":["协议数据单元"],"e":"PDU：Protocol Data Unit，协议数据单元。各层 PDU：比特、帧、分组、报文段、数据。","id":15},{"ch":"ch1","t":"s","q":"在 OSI 参考模型中，网络层的协议数据单元是？","o":["比特序列","分组","帧","报文"],"a":["分组"],"e":"物理层比特、数据链路层帧、网络层分组（Packet）、传输层报文段。","id":16},{"ch":"ch1","t":"s","q":"为网络数据交换而制定的规则、约定与通信标准称为？","o":["层次","接口","网络协议","体系结构"],"a":["网络协议"],"e":"协议 = 语法 + 语义 + 同步，是通信双方必须共同遵守的规则。","id":17},{"ch":"ch1","t":"s","q":"单位时间内所传送的二进制信息的位数称为？","o":["误码率","数据传输率","信号传输率","信号传播率"],"a":["数据传输率"],"e":"数据传输率即速率/比特率，单位 bps（bit/s）。","id":18},{"ch":"ch1","t":"j","q":"TCP/IP 协议族中的 TCP 协议是一种无连接的传输层协议。","a":false,"e":"TCP 是面向连接的可靠传输协议，UDP 才是无连接的。","id":19},{"ch":"ch1","t":"j","q":"HTTP 协议工作在 OSI 模型的应用层。","a":true,"e":"HTTP 是应用层协议。","id":20},{"ch":"ch1","t":"j","q":"计算机网络从逻辑功能上分为资源子网和通信子网，用户主机属于资源子网。","a":true,"e":"用户主机负责数据处理，属于资源子网；通信控制处理机和线路构成通信子网。","id":21},{"ch":"ch1","t":"j","q":"没有安装 TCP/IP 协议也能访问 Internet。","a":false,"e":"Internet 基于 TCP/IP 协议族，访问 Internet 必须安装 TCP/IP 协议。","id":22},{"ch":"ch1","t":"j","q":"计算机网络最突出的优点是集中计算。","a":false,"e":"最突出的优点是资源共享（连网），不是集中计算。","id":23},{"ch":"ch1","t":"j","q":"TCP/IP 模型采用的是层次结构，它有四个层次。","a":true,"e":"TCP/IP 四层：网络接口层、网际层、传输层、应用层。","id":24},{"ch":"ch1","t":"j","q":"制定 OSI 参考模型的国际标准化组织是 ISO。","a":true,"e":"ISO（国际标准化组织）于 1984 年提出 OSI/RM 七层模型。","id":25},{"ch":"ch1","t":"j","q":"星型网络的瓶颈是中心节点。","a":true,"e":"所有通信都经过中心节点，它既是瓶颈也是单点故障。","id":26},{"ch":"ch1","t":"j","q":"计算机互联的主要目的是将计算机技术与通信技术相结合。","a":false,"e":"互联的主要目的是资源共享与数据通信，“两种技术相结合”是手段而非目的。","id":27},{"ch":"ch1","t":"j","q":"IP 地址唯一标识出主机所在的网络和网络中位置的编号。","a":true,"e":"IP 地址 = 网络号 + 主机号，既标识网络又标识网络中的主机。","id":28},{"ch":"ch1","t":"f","q":"在 TCP/IP 模型中，实现端到端通信的关键层次是____。","a":["传输层"],"bank":["传输层","网络层","数据链路层","应用层"],"e":"传输层（TCP/UDP）提供端到端、进程到进程的通信。","id":29},{"ch":"ch1","t":"f","q":"在 OSI 参考模型中，负责实现比特流透明传输的层次是____。","a":["物理层"],"bank":["物理层","数据链路层","网络层","传输层"],"e":"物理层在物理介质上透明传输原始比特流。","id":30},{"ch":"ch1","t":"f","q":"衡量网络通信线路在单位时间内能够传输的最大数据量的性能指标是____，其单位通常为____。","a":["带宽","bps"],"bank":["带宽","吞吐量","时延","bps","B/s","误码率"],"e":"带宽：链路单位时间内能传输的最大数据量，单位 bps。","id":31},{"ch":"ch1","t":"d","q":"简述计算机网络中数据封装与传输的基本过程。","a":["发送端将用户数据从应用层开始逐层向下传递，每经过一层都会添加该层的协议头部（有时还包括尾部），形成协议数据单元（PDU）。","数据最终通过物理介质以比特流的形式传输出去。","接收端则相反，从物理层开始逐层向上传递，每层去除对应的协议头部，还原出原始用户数据。"],"bank":["发送端将用户数据从应用层开始逐层向下传递，每经过一层都会添加该层的协议头部（有时还包括尾部），形成协议数据单元（PDU）。","数据最终通过物理介质以比特流的形式传输出去。","接收端则相反，从物理层开始逐层向上传递，每层去除对应的协议头部，还原出原始用户数据。","发送端的数据封装顺序是从物理层到应用层依次添加各层头部信息。","每一层在封装时都会修改上层数据的内容以适配本层协议。"],"e":"封装：发送方自上而下加头部；解封装：接收方自下而上减头部。","id":32},{"ch":"ch1","t":"d","q":"简述 ISO/OSI 参考模型的七层结构及其各层的主要功能。","a":["ISO/OSI 参考模型分为七层，从下到上依次是物理层、数据链路层、网络层、传输层、会话层、表示层和应用层。","物理层负责在物理介质上传输原始比特流，数据链路层负责帧的封装与差错控制。","网络层负责路由选择和分组转发，传输层提供端到端的数据传输服务（如 TCP/UDP）。","会话层管理会话的建立、维护与终止，表示层负责数据格式转换、加密解密和压缩，应用层直接为用户提供网络服务接口。"],"bank":["ISO/OSI 参考模型分为七层，从下到上依次是物理层、数据链路层、网络层、传输层、会话层、表示层和应用层。","物理层负责在物理介质上传输原始比特流，数据链路层负责帧的封装与差错控制。","网络层负责路由选择和分组转发，传输层提供端到端的数据传输服务（如 TCP/UDP）。","会话层管理会话的建立、维护与终止，表示层负责数据格式转换、加密解密和压缩，应用层直接为用户提供网络服务接口。","数据链路层负责路径选择和逻辑寻址，网络层负责将比特流封装成帧。","表示层负责在物理介质上传输原始比特流，物理层负责数据加密解密。"],"e":"口诀：物链网传会表应。","id":33},{"ch":"ch2","t":"s","q":"在 OSI 模型中，物理层的主要职责是什么？","o":["定义逻辑拓扑","提供硬件地址","传输比特流","进行路由选择"],"a":["传输比特流"],"e":"物理层在通信信道上透明传输原始比特流。","id":34},{"ch":"ch2","t":"s","q":"物理层中，哪一项技术用于将数字信号转换为模拟信号以便在电话线上传输？","o":["调制","编码","多路复用","加密"],"a":["调制"],"e":"调制：数字→模拟（数模转换）；解调：模拟→数字。","id":35},{"ch":"ch2","t":"s","q":"物理层中，用于确定信号在介质上传输时的电压水平的是？","o":["编码","调制","电气规格","多路复用"],"a":["电气规格"],"e":"物理层四大特性：机械、电气、功能、规程特性。电压属电气特性。","id":36},{"ch":"ch2","t":"s","q":"物理层传输的数据单位（PDU）是什么？","o":["帧","分组","比特","报文"],"a":["比特"],"e":"物理层 PDU 是比特（bit）。","id":37},{"ch":"ch2","t":"s","q":"下列哪一项不是物理层关心的问题？","o":["电压水平","接口形状","同步方式","错误检测"],"a":["错误检测"],"e":"差错检测由数据链路层（FCS/CRC）负责。","id":38},{"ch":"ch2","t":"s","q":"关于 OSI 参考模型中物理层的功能，以下哪项描述是正确的？","o":["物理层负责数据的加密与解密","物理层处理 IP 地址的分配与管理","物理层的主要任务是实现端到端的数据可靠传输","物理层定义了传输介质的电气、机械、功能和规程特性"],"a":["物理层定义了传输介质的电气、机械、功能和规程特性"],"e":"物理层定义建立、维持、断开物理连接的机械、电气、功能、规程特性。","id":39},{"ch":"ch2","t":"s","q":"在当前常见的局域网部署中，关于传输介质的选择与应用，以下说法正确的是？","o":["光纤在局域网中主要用于终端设备接入，因其抗干扰能力弱但带宽高","同轴电缆因成本低、安装简便，是当前局域网中最常用的传输介质","无线传输介质在所有局域网场景中都优于有线介质，因其无需布线且速率更高","双绞线（如 Cat6）因其良好的性价比和适中的传输性能，广泛用于局域网的终端接入"],"a":["双绞线（如 Cat6）因其良好的性价比和适中的传输性能，广泛用于局域网的终端接入"],"e":"终端接入多用双绞线，主干和长距离用光纤。","id":40},{"ch":"ch2","t":"s","q":"关于 EIA/TIA 双绞线布线标准 T568A 与 T568B 的描述，以下哪项是正确的？","o":["T568A 标准中，第 1 针脚为白橙色","在直通线中，一端使用 T568A，另一端必须使用 T568B","T568B 标准中，第 2 针脚为白绿色","T568A 与 T568B 标准的主要区别在于线对 2 和线对 3 的颜色顺序不同"],"a":["T568A 与 T568B 标准的主要区别在于线对 2 和线对 3 的颜色顺序不同"],"e":"T568B：白橙 橙 白绿 蓝 白蓝 绿 白棕 棕；T568A 把橙对与绿对交换。","id":41},{"ch":"ch2","t":"s","q":"在制作用于连接计算机与交换机的直通双绞线时，应采用以下哪种接线方式？","o":["两端均采用 T568A 标准","两端均采用 T568B 标准","一端采用 T568A，另一端采用 T568B","一端采用 T568B，另一端不按标准接线"],"a":["两端均采用 T568B 标准"],"e":"直通线两端线序相同，默认 T568B-T568B，用于连接不同类型设备。","id":42},{"ch":"ch2","t":"s","q":"关于直通线与交叉线的使用及制作标准，以下说法正确的是？","o":["交叉线两端均采用 T568A 标准或 T568B 标准","直通线两端采用相同的接线标准（如 T568B-T568B），用于连接不同类型设备","直通线用于连接相同类型的设备，如交换机与交换机","现代交换机不支持自动翻转功能，必须严格区分直通线和交叉线"],"a":["直通线两端采用相同的接线标准（如 T568B-T568B），用于连接不同类型设备"],"e":"同类设备用交叉线（T568A-T568B），异类设备用直通线。现代设备多支持 Auto-MDIX。","id":43},{"ch":"ch2","t":"s","q":"两台集线器（同类设备）连接时要使用的连接线是？","o":["交叉线","反接线","直通线","屏蔽的反接线"],"a":["交叉线"],"e":"同类设备相连用交叉线，使一端的 TX 对接另一端的 RX。","id":44},{"ch":"ch2","t":"s","q":"关于数字信号编码技术的描述，以下哪项是正确的？","o":["曼彻斯特编码的带宽效率高于 NRZ 编码","差分曼彻斯特编码仅在传输 0 时发生跳变","NRZ 编码在长串 0 或 1 时仍能保持良好的同步能力","曼彻斯特编码通过电平跳变实现自同步，适用于以太网物理层"],"a":["曼彻斯特编码通过电平跳变实现自同步，适用于以太网物理层"],"e":"曼彻斯特编码每位中间都有跳变，可自同步，但带宽是 NRZ 的两倍。","id":45},{"ch":"ch2","t":"s","q":"关于数字信号编码技术的特点，以下说法正确的是？","o":["曼彻斯特编码的带宽需求比 NRZ 编码更低","NRZ 编码在长串 0 或 1 时仍能提供足够的同步信息","4B/5B 编码主要用于降低传输速率以提高可靠性","差分曼彻斯特编码通过位开始处是否有跳变表示数据，具有良好的抗干扰能力"],"a":["差分曼彻斯特编码通过位开始处是否有跳变表示数据，具有良好的抗干扰能力"],"e":"差分曼彻斯特编码用“位开始处是否有跳变”表示 0/1，抗干扰能力比曼彻斯特编码更好。","id":46},{"ch":"ch2","t":"s","q":"在数字数据编码方式中，哪一种是一种自同步编码方式？","o":["非归零码","曼彻斯特编码","脉冲编码","二进制编码"],"a":["曼彻斯特编码"],"e":"曼彻斯特每位中间必有跳变，接收方可据此提取时钟。","id":47},{"ch":"ch2","t":"s","q":"以下关于多路复用技术的描述中，哪一项是正确的？","o":["频分多路复用（FDM）将时间划分为多个时隙，每个信号占用一个时隙","时分多路复用（TDM）在同一时间将多个信号通过不同频率传输","码分多路复用（CDM）通过分配相同的编码序列区分不同用户信号","波分多路复用（WDM）主要用于光纤通信，通过不同波长的光信号实现多路复用"],"a":["波分多路复用（WDM）主要用于光纤通信，通过不同波长的光信号实现多路复用"],"e":"FDM 分频率，TDM 分时隙，WDM 分波长（光纤），CDM 分码型。","id":48},{"ch":"ch2","t":"s","q":"关于网络连通性测试命令的功能描述，以下哪项是正确的？","o":["使用 ipconfig 命令可以直接测试远程主机是否在线。","ping 命令用于测试两台设备之间的物理线路是否连通，但不能验证 IP 层的可达性。","tracert 命令仅能显示数据包经过的路由器数量，无法提供每一跳的响应时间。","ping 命令通过发送 ICMP 回显请求报文并等待回显应答，用于检测网络层的连通性。"],"a":["ping 命令通过发送 ICMP 回显请求报文并等待回显应答，用于检测网络层的连通性。"],"e":"ping 基于 ICMP Echo Request/Reply，工作在网络层。","id":49},{"ch":"ch2","t":"s","q":"关于局域网中常见网络设备及其工作层次，以下说法正确的是？","o":["交换机属于物理层设备，仅对电信号进行放大和转发","中继器是物理层设备，用于延长信号传输距离","集线器工作在数据链路层，能够识别 MAC 地址并转发帧","路由器主要用于连接同一局域网内的主机，提升内部通信效率"],"a":["中继器是物理层设备，用于延长信号传输距离"],"e":"中继器/集线器在物理层，网桥/交换机在数据链路层，路由器在网络层。","id":50},{"ch":"ch2","t":"s","q":"在数据通信中，将数字信号变换为模拟信号的过程称为？","o":["解调","调制","解码","编码"],"a":["调制"],"e":"调制（Modulation）：数字→模拟，便于在模拟信道传输。","id":51},{"ch":"ch2","t":"s","q":"数字数据在模拟信道上传递需要进行？","o":["调制编码","直接传输","解调","放大"],"a":["调制编码"],"e":"数字数据在模拟信道上传输需先调制（如通过 Modem）。","id":52},{"ch":"ch2","t":"s","q":"在一条通信线路中可以同时双向传输数据的方法称为？","o":["单工通信","半双工通信","全双工通信","同步通信"],"a":["全双工通信"],"e":"单工：只能单向；半双工：可双向但不能同时；全双工：可同时双向。","id":53},{"ch":"ch2","t":"s","q":"采用 CSMA/CD 协议的以太网，其通信是工作在哪种方式？","o":["都可以","单工","半双工","全双工"],"a":["半双工"],"e":"共享式以太网同一时刻只能一方发送，属半双工。","id":54},{"ch":"ch2","t":"s","q":"常用的传输介质中，带宽最宽、信号传输衰减最小、抗干扰能力最强的一类传输介质是？","o":["双绞线","无线信道","光纤","同轴电缆"],"a":["光纤"],"e":"光纤带宽大、损耗小、抗电磁干扰强。","id":55},{"ch":"ch2","t":"s","q":"有线介质将信号约束在一个物理导体之内，下面哪一项不属于有线传输介质？","o":["无线电","同轴电缆","双绞线","光纤"],"a":["无线电"],"e":"无线电属于无线传输介质。","id":56},{"ch":"ch2","t":"s","q":"利用模拟通信信道传输数据信号的方法称为？","o":["频带传输","基带传输","同步传输","异步传输"],"a":["频带传输"],"e":"频带传输：把数字信号调制后经模拟信道传输；基带传输：直接传数字信号。","id":57},{"ch":"ch2","t":"j","q":"物理层的主要职责是定义了电子信号、硬件接口和传输介质。","a":true,"e":"即机械、电气、功能、规程四大特性。","id":58},{"ch":"ch2","t":"j","q":"在物理层中，数据被组织成帧进行传输。","a":false,"e":"物理层传比特流，帧是数据链路层的数据单位。","id":59},{"ch":"ch2","t":"j","q":"物理层能够提供流量控制服务。","a":false,"e":"流量控制是数据链路层/传输层的功能。","id":60},{"ch":"ch2","t":"j","q":"物理层协议规定了如何通过通信介质传输原始比特流。","a":true,"e":"这是物理层的核心任务。","id":61},{"ch":"ch2","t":"j","q":"物理层标准通常会指定最大传输距离。","a":true,"e":"如 100BASE-TX 规定双绞线最大 100 m。","id":62},{"ch":"ch2","t":"j","q":"物理层功能负责处理高层协议的数据封装与解封装。","a":false,"e":"物理层不处理封装，只负责比特流传输。","id":63},{"ch":"ch2","t":"j","q":"T568A 与 T568B 的区别是线对 1 和线对 2（橙、绿两对）的位置互换。","a":true,"e":"两者仅橙对与绿对互换，蓝对、棕对不变。","id":64},{"ch":"ch2","t":"f","q":"在制作直通双绞线时，若未特别说明，通常两端都采用____标准进行端接。","a":["T568B"],"bank":["T568A","T568B","RJ45","Cat5"],"e":"工程上默认两端均用 T568B。","id":65},{"ch":"ch2","t":"f","q":"在数据通信中，将时间划分为多个时隙，使多个信号轮流占用同一信道进行传输的技术称为____。","a":["时分多路复用"],"bank":["频分多路复用","时分多路复用","波分多路复用","码分多路复用"],"e":"TDM 按时间片轮流占用信道。","id":66},{"ch":"ch2","t":"f","q":"在需要抗电磁干扰能力强的网络环境中，通常选用的传输介质是____。","a":["光纤"],"bank":["双绞线","同轴电缆","光纤","无线信道"],"e":"光纤传光信号，不受电磁干扰。","id":67},{"ch":"ch1","t":"f","q":"在办公室、学校或家庭等小范围区域内使用的计算机网络通常称为____。","a":["局域网"],"bank":["局域网","城域网","广域网","个人区域网"],"e":"LAN：覆盖范围小（10 m～10 km）、速率高、延迟低。","id":68},{"ch":"ch2","t":"f","q":"根据 TIA/EIA-568-B 标准，RJ45 水晶头从左至右的第 3、6 根导线颜色应为____、____。","a":["白绿","绿"],"bank":["白绿","绿","白橙","橙","蓝白","蓝"],"e":"T568B 线序：白橙 橙 白绿 蓝 白蓝 绿 白棕 棕。","id":69},{"ch":"ch2","t":"f","q":"制作____网线时，两端均采用相同线序标准；而交叉网线一端用 T568A，另一端则用____。","a":["直通","T568B"],"bank":["直通","交叉","T568A","T568B"],"e":"直通线两端相同；交叉线一端 A 一端 B。","id":70},{"ch":"ch2","t":"f","q":"以太网连接器的接头/插座的型号是____。","a":["RJ45"],"bank":["RJ45","RJ11","USB","BNC"],"e":"以太网使用 RJ45 水晶头（8 针）。","id":71},{"ch":"ch2","t":"f","q":"根据以太网标准，五类线（Category 5）在 100BASE-TX 网络中最大有效传输距离为____米。","a":["100"],"bank":["100","185","200","500"],"e":"100BASE-TX：两对五类双绞线，最大 100 m。","id":72},{"ch":"ch2","t":"d","q":"简述直通线与交叉线的区别，并说明它们各自适用的网络连接场景。","a":["直通线是指两端使用相同线序标准（如两端均为 T568B）制作的双绞线。","直通线用于连接不同类型的设备，例如计算机与交换机、路由器与交换机。","交叉线是一端采用 T568A 标准、另一端采用 T568B 标准制作的双绞线。","交叉线用于连接相同类型的设备，如计算机与计算机、交换机与交换机。"],"bank":["直通线是指两端使用相同线序标准（如两端均为 T568B）制作的双绞线。","直通线用于连接不同类型的设备，例如计算机与交换机、路由器与交换机。","交叉线是一端采用 T568A 标准、另一端采用 T568B 标准制作的双绞线。","交叉线用于连接相同类型的设备，如计算机与计算机、交换机与交换机。","直通线用于连接相同类型的设备，如交换机与交换机。","交叉线两端采用相同的线序标准，用于连接计算机与交换机。"],"e":"口诀：同交叉，异直通。","id":73},{"ch":"ch2","t":"d","q":"简述 EIA/TIA 568A 与 568B 双绞线线序标准的区别，并说明其在直通线和交叉线制作中的应用。","a":["568A 的线序为：白绿、绿、白橙、蓝、白蓝、橙、白棕、棕。","568B 的线序为：白橙、橙、白绿、蓝、白蓝、绿、白棕、棕。","两者的主要区别在于第 1、2 线对与第 3、6 线对（橙对与绿对）的位置互换。","制作直通线时两端采用相同标准（如两端均为 568B），用于连接不同类型设备；制作交叉线时一端用 568A、另一端用 568B，用于连接相同类型设备。"],"bank":["568A 的线序为：白绿、绿、白橙、蓝、白蓝、橙、白棕、棕。","568B 的线序为：白橙、橙、白绿、蓝、白蓝、绿、白棕、棕。","两者的主要区别在于第 1、2 线对与第 3、6 线对（橙对与绿对）的位置互换。","制作直通线时两端采用相同标准（如两端均为 568B），用于连接不同类型设备；制作交叉线时一端用 568A、另一端用 568B，用于连接相同类型设备。","568A 与 568B 的主要区别在于蓝对与棕对的位置互换。","制作直通线时应一端采用 568A，另一端采用 568B。"],"e":"记忆：T568B 白橙、橙、白绿、蓝、白蓝、绿、白棕、棕。","id":74},{"ch":"ch3","t":"s","q":"在数据链路层中，以下哪项功能负责将物理层的原始比特流转换为帧？","o":["透明传输","帧定界","流量控制","差错检测"],"a":["帧定界"],"e":"帧定界（帧同步）确定帧的首尾，把比特流切分为帧。","id":75},{"ch":"ch3","t":"s","q":"下列哪个协议不属于数据链路层？","o":["Ethernet","ARP","PPP","HDLC"],"a":["ARP"],"e":"ARP 用于 IP 地址到 MAC 地址的解析，通常归入网络层/网际层。","id":76},{"ch":"ch3","t":"s","q":"关于二层交换机的地址学习机制，以下说法正确的是？","o":["地址学习是指交换机记录数据帧中的源 IP 地址与端口的映射关系","交换机通过 ARP 协议获取目标设备的 MAC 地址","地址学习功能仅在三层交换机中存在，二层交换机不具备该能力","二层交换机通过检查数据帧的源 MAC 地址并记录其进入的端口，实现地址学习"],"a":["二层交换机通过检查数据帧的源 MAC 地址并记录其进入的端口，实现地址学习"],"e":"学习源 MAC，查表转发目的 MAC。","id":77},{"ch":"ch3","t":"s","q":"CRC 校验码主要用于实现什么功能？","o":["加密数据","身份验证","数据压缩","差错检测"],"a":["差错检测"],"e":"CRC 放在帧尾 FCS 字段，用于检错（不纠错）。","id":78},{"ch":"ch3","t":"s","q":"关于以太网帧结构中 MAC 地址的作用，以下说法正确的是？","o":["以太网帧头部包含目的 MAC 地址和源 MAC 地址，用于二层寻址与转发","源 MAC 地址由交换机在转发时动态修改以隐藏发送者身份","目的 MAC 地址位于帧尾，用于校验数据完整性","MAC 地址在以太网帧中仅用于三层路由决策"],"a":["以太网帧头部包含目的 MAC 地址和源 MAC 地址，用于二层寻址与转发"],"e":"以太网帧：目的 MAC | 源 MAC | 类型 | 数据 | FCS。","id":79},{"ch":"ch3","t":"s","q":"数据链路层中用于检测传输差错的技术是","o":["差错检测","流量控制","地址解析","路由选择"],"a":["差错检测"],"e":"数据链路层用 CRC 等差错检测技术发现并丢弃出错帧。","id":80},{"ch":"ch3","t":"s","q":"关于二层交换机中直接交换与存储转发交换方式的区别，以下说法正确的是？","o":["直接交换方式会完整接收帧并校验后再转发","存储转发交换在接收到帧头后立即开始转发","直接交换延迟较低但无法检测帧错误，存储转发交换可进行错误检测但延迟较高","二层交换机只能使用存储转发交换方式工作"],"a":["直接交换延迟较低但无法检测帧错误，存储转发交换可进行错误检测但延迟较高"],"e":"直接交换只看目的 MAC 就转发；存储转发收完整帧并 CRC 校验。","id":81},{"ch":"ch3","t":"s","q":"当局域网中的两台设备通过共享介质进行通信时，用于处理冲突的技术是？","o":["CSMA/CA","FDDI","CSMA/CD","Token Ring"],"a":["CSMA/CD"],"e":"CSMA/CD：载波侦听多路访问/冲突检测，用于总线型/共享式以太网。","id":82},{"ch":"ch3","t":"s","q":"在无法通过网络访问交换机的情况下，以下哪种方式可用于安全地更新交换机的操作系统文件？","o":["在 Web 管理界面中升级交换机操作系统","通过 Telnet 远程登录交换机进行配置","使用 SSH 协议访问交换机命令行","通过 Console 口连接并使用 TFTP 上传新固件"],"a":["通过 Console 口连接并使用 TFTP 上传新固件"],"e":"Console 口属于带外管理，不依赖网络连通。","id":83},{"ch":"ch3","t":"s","q":"关于交换机带内管理与带外管理的区别，以下说法正确的是？","o":["带内管理通过专用管理端口进行，不占用业务流量通道","带内管理无法通过交换机的业务端口实现远程访问","带外管理依赖于网络正常运行，使用 Telnet 或 SSH 协议进行设备管理","带外管理通常使用独立于业务网络的专用通道，如 Console 口或带外管理网口"],"a":["带外管理通常使用独立于业务网络的专用通道，如 Console 口或带外管理网口"],"e":"带内：Telnet/SSH/Web 走业务网络；带外：Console 专线。","id":84},{"ch":"ch3","t":"s","q":"局域网交换机首先完整地接收数据帧，并进行差错检测。如果正确，则根据帧目的地址确定输出端口号再转发出去。这种交换方式为？","o":["查询交换","改进直接交换","直接交换","存储转发交换"],"a":["存储转发交换"],"e":"完整接收 + 差错检测 + 按目的地址转发 = 存储转发。","id":85},{"ch":"ch3","t":"s","q":"若将某大学校园内的一间学生宿舍中的所有计算机用交换机连接成网络，则该网络的物理拓扑结构应为？","o":["总线型","环型","星型","树形"],"a":["星型"],"e":"多台主机接到一台交换机上，物理拓扑为星型。","id":86},{"ch":"ch3","t":"s","q":"在以太网中，当发生冲突时采用什么机制来解决？","o":["CSMA/CA","Token Ring","CSMA/CD","FDDI"],"a":["CSMA/CD"],"e":"CSMA/CD 边发边听，检测到冲突就停发并随机退避重传。","id":87},{"ch":"ch3","t":"m","q":"关于交换机的带内管理、带外管理及物理端口，以下说法正确的是？","o":["带外管理通常使用独立于数据通道的专用管理接口，如 Console 口或带外管理网口。","带内管理无法通过交换机的数据端口进行远程访问。","交换机的物理端口既可用于数据转发，也可用于带内管理通信。","带内管理依赖于网络正常运行，通过 Telnet、SSH 或 Web 界面等方式进行设备管理。"],"a":["带外管理通常使用独立于数据通道的专用管理接口，如 Console 口或带外管理网口。","交换机的物理端口既可用于数据转发，也可用于带内管理通信。","带内管理依赖于网络正常运行，通过 Telnet、SSH 或 Web 界面等方式进行设备管理。"],"e":"带内管理就是经业务端口远程访问，所以 B 错。","id":88},{"ch":"ch3","t":"m","q":"以下不能隔离广播域的设备有？","o":["防火墙","交换机","集线器","路由器"],"a":["交换机","集线器"],"e":"交换机可隔离冲突域但不隔离广播域（除非划分 VLAN）；集线器两者都不隔离。","id":89},{"ch":"ch3","t":"m","q":"关于以太网帧结构与二层交换机工作原理，以下说法正确的是？","o":["以太网帧在传输过程中会修改源 MAC 地址以适应不同网络段","以太网帧中的目的 MAC 地址用于指导二层交换机进行转发决策","以太网帧结构中包含 IP 地址字段，用于二层交换机的地址学习","二层交换机通过读取以太网帧的源 MAC 地址完成地址学习"],"a":["以太网帧中的目的 MAC 地址用于指导二层交换机进行转发决策","二层交换机通过读取以太网帧的源 MAC 地址完成地址学习"],"e":"以太网帧不含 IP 地址字段；源 MAC 在传输过程中不变。","id":90},{"ch":"ch3","t":"m","q":"数据链路层在确保数据传输的可靠性中涉及哪些功能？","o":["错误检测，通过 CRC 校验识别数据帧中的比特错误","帧同步，确定数据帧的开始与结束","介质访问控制，管理网络上多个设备共享传输介质的规则","流量控制，调节发送方的数据传输速率以匹配接收方处理能力"],"a":["错误检测，通过 CRC 校验识别数据帧中的比特错误","帧同步，确定数据帧的开始与结束","介质访问控制，管理网络上多个设备共享传输介质的规则","流量控制，调节发送方的数据传输速率以匹配接收方处理能力"],"e":"链路层四大功能：成帧、差错控制、介质访问控制、流量控制。","id":91},{"ch":"ch3","t":"j","q":"数据链路层的主要职责之一是实现帧的透明传输。","a":true,"e":"透明传输：无论数据内容是什么都能正确传输，由帧定界与转义/填充实现。","id":92},{"ch":"ch3","t":"j","q":"在数据链路层中，MAC 地址用于唯一标识网络中的每个设备。","a":true,"e":"MAC 地址 48 位，固化在网卡 ROM 中，全球唯一。","id":93},{"ch":"ch3","t":"j","q":"数据链路层不参与错误检测与纠正工作。","a":false,"e":"链路层用 FCS/CRC 做差错检测。","id":94},{"ch":"ch3","t":"j","q":"流量控制不是数据链路层的功能之一。","a":false,"e":"流量控制是链路层的功能之一。","id":95},{"ch":"ch3","t":"j","q":"数据链路层协议不需要考虑物理层的具体实现细节。","a":true,"e":"数据链路层屏蔽物理层实现细节，只使用其提供的比特流服务","id":96},{"ch":"ch3","t":"j","q":"数据链路层处理的数据传输单位是比特而非帧。","a":false,"e":"链路层的数据单位是帧，物理层才是比特。","id":97},{"ch":"ch3","t":"j","q":"数据链路层负责在两个相邻节点间的线路上无差错地传输以帧为单位的数据。","a":true,"e":"这正是链路层的功能定位。","id":98},{"ch":"ch3","t":"j","q":"交换机可以隔离冲突域，但不能隔离广播域。","a":true,"e":"普通交换机每个端口一个冲突域，全机一个广播域；VLAN 可隔离广播域。","id":99},{"ch":"ch3","t":"j","q":"路由器可以用来转发不同 VLAN 之间的流量。","a":true,"e":"VLAN 间通信需经三层设备（路由器或三层交换机）。","id":100},{"ch":"ch3","t":"f","q":"二层交换机通过____机制动态构建 MAC 地址表，以实现高效的数据帧转发与过滤。","a":["地址学习"],"bank":["地址学习","泛洪","过滤","存储转发"],"e":"交换机记录“源 MAC → 入端口”形成 MAC 地址表。","id":101},{"ch":"ch3","t":"f","q":"数据链路层通过____机制实现局域网内设备对共享介质的访问控制。","a":["CSMA/CD"],"bank":["CSMA/CD","CSMA/CA","令牌传递","轮询"],"e":"CSMA/CD 用于共享式以太网；CSMA/CA 多用于无线网络。","id":102},{"ch":"ch3","t":"f","q":"以太网帧尾的 FCS 字段通常采用____校验来实现差错检测。","a":["CRC"],"bank":["CRC","奇偶校验","海明码","校验和"],"e":"FCS 为 32 位 CRC 校验码。","id":103},{"ch":"ch3","t":"f","q":"MAC 地址长度为____位（bit），通常写作 6 个十六进制字节。","a":["48"],"bank":["48","32","64","128"],"e":"MAC 地址 48 bit，前 24 位厂商标识，后 24 位序列号。","id":104},{"ch":"ch3","t":"d","q":"请解释 CSMA/CD 协议的工作原理及其应用场景。","a":["CSMA/CD（载波侦听多路访问/冲突检测）是用于共享介质局域网的介质访问控制方法。","站点在发送数据前先监听信道，若信道空闲则立即发送数据，若信道忙则等待一段时间后再尝试。","站点在发送数据的同时继续监听信道，一旦检测到冲突，就立即停止发送并发送阻塞信号。","发生冲突的站点随机延迟一段时间后再重新尝试发送。"],"bank":["CSMA/CD（载波侦听多路访问/冲突检测）是用于共享介质局域网的介质访问控制方法。","站点在发送数据前先监听信道，若信道空闲则立即发送数据，若信道忙则等待一段时间后再尝试。","站点在发送数据的同时继续监听信道，一旦检测到冲突，就立即停止发送并发送阻塞信号。","发生冲突的站点随机延迟一段时间后再重新尝试发送。","站点发送数据前不需要监听信道，直接发送即可。","检测到冲突后，站点继续发送完整个数据帧再重传。"],"e":"口诀：先听后发、边发边听、冲突停发、随机重传。","id":105},{"ch":"ch3","t":"d","q":"简述二层交换机如何通过地址学习实现数据帧的转发与过滤。","a":["交换机收到数据帧后，读取帧中的源 MAC 地址，并将该地址与接收端口绑定记录到 MAC 地址表中，这一过程称为地址学习。","交换机检查数据帧的目的 MAC 地址并查询 MAC 地址表。","若目的地址在表中存在，则仅向对应端口转发该帧（转发）。","若目的地址不在表中，则向除接收端口外的所有端口泛洪该帧；若目的地址与源地址位于同一端口，则丢弃该帧（过滤）。"],"bank":["交换机收到数据帧后，读取帧中的源 MAC 地址，并将该地址与接收端口绑定记录到 MAC 地址表中，这一过程称为地址学习。","交换机检查数据帧的目的 MAC 地址并查询 MAC 地址表。","若目的地址在表中存在，则仅向对应端口转发该帧（转发）。","若目的地址不在表中，则向除接收端口外的所有端口泛洪该帧；若目的地址与源地址位于同一端口，则丢弃该帧（过滤）。","交换机通过读取帧中的目的 MAC 地址来完成地址学习。","若目的地址不在 MAC 地址表中，交换机直接丢弃该帧。"],"e":"学习源、查目的、找到就转发、找不到就泛洪。","id":106},{"ch":"ch3","t":"d","q":"数据链路层的主要功能是什么？","a":["数据链路层的主要功能包括帧同步（帧定界）、差错控制、流量控制以及 MAC 地址寻址。","它负责将物理层提供的原始比特流封装成逻辑上的数据帧。","通过帧尾的 FCS 字段（CRC 校验）实现差错检测。","它确保数据帧能够从一个节点正确传输到相邻节点。"],"bank":["数据链路层的主要功能包括帧同步（帧定界）、差错控制、流量控制以及 MAC 地址寻址。","它负责将物理层提供的原始比特流封装成逻辑上的数据帧。","通过帧尾的 FCS 字段（CRC 校验）实现差错检测。","它确保数据帧能够从一个节点正确传输到相邻节点。","数据链路层负责路由选择和分组转发，实现不同网络间的通信。","数据链路层不参与差错检测，差错检测完全由应用层完成。"],"e":"链路层 = 成帧 + 差错控制 + 流量控制 + 介质访问控制。","id":107},{"ch":"ch4","t":"s","q":"以下哪个 IP 地址属于 A 类地址？","o":["192.168.1.1","172.16.0.1","10.0.0.1","224.0.0.1"],"a":["10.0.0.1"],"e":"A 类第一字节 1～126；172.16 是 B 类私有地址；192.168 是 C 类私有；224 是 D 类组播。","id":108},{"ch":"ch4","t":"s","q":"给定 IP 地址 192.168.10.1 和子网掩码 255.255.255.0，该 IP 地址的网络号是什么？","o":["192.168.10.0","192.168.10.1","192.168.0.0","192.0.0.0"],"a":["192.168.10.0"],"e":"IP 与掩码按位与：主机位全 0 即网络地址。","id":109},{"ch":"ch4","t":"s","q":"给定 IP 地址 110.20.30.40，使用子网掩码 255.255.224.0，该 IP 地址的网络号是什么？","o":["110.20.0.0","110.20.30.0","110.20.28.0","110.20.32.0"],"a":["110.20.0.0"],"e":"224 = 11100000，块大小 32；30 落在 0～31 块内，网络号 110.20.0.0。","id":110},{"ch":"ch4","t":"s","q":"IP 地址 192.168.102.65/255.255.255.192，其网络号是？","o":["192.168.102.0","192.168.102.32","192.168.102.64","192.168.102.96"],"a":["192.168.102.64"],"e":"/26 块大小 64，65 落在 64～127 块，网络号 192.168.102.64。","id":111},{"ch":"ch4","t":"s","q":"某主机的 IP 地址为 172.16.7.131/26，则该 IP 地址所在子网的广播地址是？","o":["172.16.7.255","172.16.7.127","172.16.255.255","172.16.7.191"],"a":["172.16.7.191"],"e":"/26 块 64，131 落在 128～191 块，广播地址 172.16.7.191。","id":112},{"ch":"ch4","t":"s","q":"如果需要将 192.168.1.0/24 网段进行子网划分，每个子网含 30 个单机 IP 地址，应使用下面哪个掩码？","o":["255.255.255.248","255.255.255.224","255.255.255.240","255.255.255.192"],"a":["255.255.255.224"],"e":"30 台主机需 2^h-2≥30 → h=5 → /27 = 255.255.255.224。","id":113},{"ch":"ch4","t":"s","q":"某小型公司拥有一个 C 类网段，需要划分为 6 个子网，每个子网有 30 台主机，子网掩码应配置为？","o":["255.255.255.240","255.255.255.252","255.255.255.224","255.255.255.0"],"a":["255.255.255.224"],"e":"借 3 位得 8 个子网（≥6），剩 5 位主机位 30 台（≥30）→ /27。","id":114},{"ch":"ch4","t":"s","q":"在一个 C 类地址的网段中要划分出 15 个子网，下面哪个子网掩码比较适合？","o":["255.255.255.252","255.255.255.248","255.255.255.240","255.255.255.255"],"a":["255.255.255.240"],"e":"2^4=16≥15 → 借 4 位 → /28 = 255.255.255.240。","id":115},{"ch":"ch4","t":"s","q":"使用四位主机地址划分子网的 C 类地址的子网掩码是多少？","o":["255.255.255.240","255.255.224.0","255.255.255.248","255.255.255.252"],"a":["255.255.255.240"],"e":"主机位 4 位 → 网络位 28 位 → 255.255.255.240。","id":116},{"ch":"ch4","t":"s","q":"使用 /28 划分一个 C 类的 210.10.2.0 网络，可以划分多少个子网，每个子网有多少个可用的 IP 地址？","o":["8 个子网和 32 个主机","14 个子网和 14 个主机","30 个子网和 6 个主机","没有正确答案"],"a":["没有正确答案"],"e":"/28 → 16 个子网，每子网 14 个可用主机；选项均不对。","id":117},{"ch":"ch4","t":"s","q":"201.145.32.0 使用 /26 的子网掩码，划分出多少个网络，每个网络可有多少台可用主机？","o":["4 个网络 62 台主机","64 个网络 4 台主机","2 个网络 62 台主机","62 个网络 2 台主机"],"a":["4 个网络 62 台主机"],"e":"/26 → 借 2 位 4 个子网，主机位 6 位 62 台。","id":118},{"ch":"ch4","t":"s","q":"网络主机 202.34.19.40 有 27 位子网掩码，该主机属于哪个子网？","o":["子网 202.34.19.128","子网 202.34.19.32","子网 202.34.19.64","子网 34.19.0"],"a":["子网 202.34.19.32"],"e":"/27 块 32，40 落在 32～63，网络号 202.34.19.32。","id":119},{"ch":"ch4","t":"s","q":"你使用的 IP 地址是 165.247.52.119，子网掩码是 255.255.248.0，你的主机在哪个子网上？","o":["165.247.52.0","165.247.32.0","165.247.56.0","165.247.48.0"],"a":["165.247.48.0"],"e":"248 = 11111000，块 8；52 落在 48～55，网络号 165.247.48.0。","id":120},{"ch":"ch4","t":"s","q":"主机 172.16.210.0/22 的子网号是？","o":["172.16.42.0","172.16.107.0","172.16.208.0","172.16.252.0"],"a":["172.16.208.0"],"e":"/22 块 4；210 落在 208～211，子网号 172.16.208.0。","id":121},{"ch":"ch4","t":"s","q":"下列哪个是可用的单播主机 IP 地址？","o":["172.31.128.255/18","255.255.255.255","192.168.24.59/30","224.1.5.2"],"a":["172.31.128.255/18"],"e":"/18 块 64，172.31.128.255 的主机位不为全 0 或全 1，可用。","id":122},{"ch":"ch4","t":"s","q":"在 IPv4 地址中，哪一类地址被保留用于多播（组播）通信？","o":["A 类","B 类","C 类","D 类"],"a":["D 类"],"e":"D 类 224～239 用于组播；E 类保留。","id":123},{"ch":"ch4","t":"s","q":"B 类 IP 地址的第一个八位组的二进制范围是？","o":["10000000-11101111","11000000-11101111","10000000-10111111","11000000-10111111"],"a":["10000000-10111111"],"e":"B 类以 10 开头：128～191。","id":124},{"ch":"ch4","t":"s","q":"在 IP 地址分类中，C 类地址的默认子网掩码是什么？","o":["255.255.0.0","255.0.0.0","255.255.255.255","255.255.255.0"],"a":["255.255.255.0"],"e":"A 类 /8，B 类 /16，C 类 /24。","id":125},{"ch":"ch4","t":"s","q":"在 IPv4 的 IP 地址分类中，C 类地址的范围是？","o":["1.0.0.0 至 126.255.255.255","128.0.0.0 至 191.255.255.255","224.0.0.0 至 239.255.255.255","192.0.0.0 至 223.255.255.255"],"a":["192.0.0.0 至 223.255.255.255"],"e":"C 类：110 开头，192～223。","id":126},{"ch":"ch4","t":"s","q":"你在一台 IP 地址为 192.168.1.139 的 Windows 计算机上配置 TCP/IP 协议，用哪个命令检查这台主机和 IP 地址为 192.168.1.220 的主机之间的连通性？","o":["ping 192.168.1.220","ipconfig 192.168.1.220","pathping 192.168.1.220","ping 192.168.1.139"],"a":["ping 192.168.1.220"],"e":"ping 目标主机 IP 测试连通性。","id":127},{"ch":"ch4","t":"s","q":"TCP/IP 协议中负责将 IP 地址转换为物理地址（MAC 地址）的协议是？","o":["RARP","ARP","ICMP","IP"],"a":["ARP"],"e":"ARP：IP → MAC；RARP：MAC → IP。","id":128},{"ch":"ch4","t":"s","q":"在网络互连中，在网络层实现互连的设备是？","o":["路由器","网关","中继器","网桥"],"a":["路由器"],"e":"中继器/集线器物理层，网桥/交换机链路层，路由器网络层。","id":129},{"ch":"ch4","t":"s","q":"显示当前的 TCP/IP 配置设置值的网络命令是？","o":["arp","ipconfig","ping","telnet"],"a":["ipconfig"],"e":"ipconfig /all 可查看 MAC 地址等全部配置。","id":130},{"ch":"ch4","t":"s","q":"网络层中，哪个协议负责将数据包从源主机路由到目标主机？","o":["TCP","IP","HTTP","FTP"],"a":["IP"],"e":"IP 协议负责寻址和分组转发。","id":131},{"ch":"ch4","t":"s","q":"网关是一个？","o":["硬件","一个网络通向其他网络的 IP 地址","软件","网络的关键部位"],"a":["一个网络通向其他网络的 IP 地址"],"e":"网关通常指本网段出口路由器接口的 IP 地址。","id":132},{"ch":"ch4","t":"m","q":"以下哪些协议或功能属于网络层并负责不同网络之间的通信？","o":["IP","ICMP","HTTP","TCP"],"a":["IP","ICMP"],"e":"IP、ICMP、ARP、IGMP 属于网络层（TCP/IP 网际层）。","id":133},{"ch":"ch4","t":"m","q":"考虑以下关于 IP 地址分类和传输层协议的描述，哪些是正确的？","o":["UDP 提供面向连接的、可靠的数据传输服务。","IP 地址分为五类，即 A、B、C、D、E 类。","A 类 IP 地址的第一个字节范围从 1 到 126。","TCP 使用端口号来标识不同的应用进程。"],"a":["IP 地址分为五类，即 A、B、C、D、E 类。","A 类 IP 地址的第一个字节范围从 1 到 126。","TCP 使用端口号来标识不同的应用进程。"],"e":"UDP 是无连接不可靠的，所以 A 错。","id":134},{"ch":"ch4","t":"m","q":"使用 255.255.255.224 的子网掩码，下列哪些 IP 地址可以用作主机地址？","o":["16.23.118.63","87.45.16.159","92.11.178.93","134.178.18.56","192.168.16.87","217.168.166.192"],"a":["92.11.178.93","134.178.18.56","192.168.16.87"],"e":"/27 块 32；63、159、192 分别是所在子网的广播地址或网络地址，不可用作主机地址。","id":135},{"ch":"ch4","t":"m","q":"下列哪些 IP 不在 172.16.1.128/27 这个网段内？","o":["172.16.1.110","172.16.1.136","172.16.1.150","172.16.1.164"],"a":["172.16.1.110","172.16.1.164"],"e":"/27 范围 172.16.1.128～159；110 与 164 不在其中。","id":136},{"ch":"ch4","t":"j","q":"某一主机 IP 地址为 102.10.10.10，它属于 B 类网址。","a":false,"e":"102 在 1～126 范围内，是 A 类地址。","id":137},{"ch":"ch4","t":"j","q":"某一主机 IP 地址为 182.192.168.7，它属于 C 类网址。","a":false,"e":"182 在 128～191 范围内，是 B 类地址。","id":138},{"ch":"ch4","t":"j","q":"C 类 IP 地址的最高三个比特位，从高到低依次是 110。","a":true,"e":"A 类 0、B 类 10、C 类 110、D 类 1110、E 类 1111。","id":139},{"ch":"ch4","t":"j","q":"ping 127.0.0.1 可以用来验证本机 TCP/IP 协议栈是否正常","a":true,"e":"127.0.0.1 是回环地址，用于测试本机 TCP/IP 协议栈。","id":140},{"ch":"ch4","t":"j","q":"网关是一个网络通向其他网络的 IP 地址。","a":true,"e":"网关是本网段通往其他网络的出口地址。","id":141},{"ch":"ch4","t":"j","q":"RIP 协议使用 UDP 作为其传输层协议，而 OSPF 协议则使用 TCP。","a":false,"e":"RIP 用 UDP 520，OSPF 直接封装在 IP 中（协议号 89），不使用 TCP。","id":142},{"ch":"ch4","t":"j","q":"RIP 协议在进行路由信息交换时，使用的是 UDP 协议而非 TCP 协议。","a":true,"e":"RIP 使用 UDP 520 端口。","id":143},{"ch":"ch4","t":"j","q":"RIP 协议使用跳数作为度量值，而 OSPF 协议使用链路开销作为度量值，因此在大型网络中 OSPF 比 RIP 更高效。","a":true,"e":"RIP 最大 15 跳，收敛慢；OSPF 收敛快、适合大型网络。","id":144},{"ch":"ch4","t":"j","q":"IP 地址由网络号和广播号组成。","a":false,"e":"IP 地址 = 网络号 + 主机号。","id":145},{"ch":"ch4","t":"j","q":"子网掩码用于区分 IP 地址中的网络号和主机号，通常与 IP 地址一起使用。","a":true,"e":"掩码为 1 的位对应网络号，为 0 的位对应主机号。","id":146},{"ch":"ch4","t":"j","q":"所有 IP 地址的子网掩码都是 255.255.255.0。","a":false,"e":"不同类的默认掩码不同，且子网划分后掩码也会变化。","id":147},{"ch":"ch4","t":"f","q":"IP 地址 202.112.14.137，子网掩码 255.255.255.224，其网络地址是____，广播地址是____。","a":["202.112.14.128","202.112.14.159"],"bank":["202.112.14.128","202.112.14.159","202.112.14.0","202.112.14.255","202.112.14.135","202.112.14.160"],"e":"/27 块 32，137 落在 128～159。","id":148},{"ch":"ch4","t":"f","q":"子网掩码为 255.255.224.0 的网络 10.32.128.0，它允许的最大主机地址是____。","a":["10.32.159.254"],"bank":["10.32.159.254","10.32.159.255","10.32.128.254","10.32.191.254"],"e":"/19 块 32，128～159，广播 10.32.159.255，最大主机 10.32.159.254。","id":149},{"ch":"ch4","t":"f","q":"子网掩码的主要作用是____IP 地址的网络部分与主机部分。","a":["区分"],"bank":["区分","加密","压缩","转发"],"e":"掩码用于划分网络位和主机位。","id":150},{"ch":"ch4","t":"f","q":"一个 IPv4 地址由____和主机号组成。","a":["网络号"],"bank":["网络号","子网号","端口号","MAC 地址"],"e":"IP 地址 = 网络号 + 主机号。","id":151},{"ch":"ch4","t":"f","q":"RIP 协议的最大跳数限制为____跳，超过则认为不可达。","a":["15"],"bank":["15","16","255","127"],"e":"RIP 度量为跳数，最大 15。","id":152},{"ch":"ch4","t":"f","q":"RIP 协议是基于____的路由协议。","a":["距离矢量"],"bank":["距离矢量","链路状态","路径矢量","静态"],"e":"RIP 距离矢量；OSPF 链路状态。","id":153},{"ch":"ch4","t":"f","q":"在 OSPF 协议中，区域 ID____表示骨干区域。","a":["0.0.0.0"],"bank":["0.0.0.0","1.1.1.1","255.255.255.255","0.0.0.1"],"e":"骨干区域为区域 0（0.0.0.0），其他区域必须与之相连。","id":154},{"ch":"ch4","t":"f","q":"用于测试本机 TCP/IP 协议栈是否正常的回环地址是____。","a":["127.0.0.1"],"bank":["127.0.0.1","169.254.0.1","192.168.0.1","10.0.0.1"],"e":"127.0.0.0/8 为回环地址。","id":155},{"ch":"ch4","t":"f","q":"当 DHCP 服务器不可用时，Windows 主机自动配置的私有地址前缀是____.x.x。","a":["169.254"],"bank":["169.254","127.0.0","192.168","172.16"],"e":"169.254.0.0/16 为链路本地地址（APIPA）。","id":156},{"ch":"ch4","t":"d","q":"简述 RIP 协议与 OSPF 协议的工作原理及区别。","a":["RIP 是基于距离矢量算法的路由协议，它以广播/组播方式定期将整个路由表发给邻居路由器，以跳数作为度量，最大跳数为 15。","RIP 实现简单、开销小，但收敛慢，适用于小型网络。","OSPF 是基于链路状态算法的路由协议，每台路由器通过泛洪链路状态通告（LSA）了解整个网络的拓扑结构。","OSPF 使用 Dijkstra 算法计算最短路径，收敛快、无跳数限制，适用于大型网络。"],"bank":["RIP 是基于距离矢量算法的路由协议，它以广播/组播方式定期将整个路由表发给邻居路由器，以跳数作为度量，最大跳数为 15。","RIP 实现简单、开销小，但收敛慢，适用于小型网络。","OSPF 是基于链路状态算法的路由协议，每台路由器通过泛洪链路状态通告（LSA）了解整个网络的拓扑结构。","OSPF 使用 Dijkstra 算法计算最短路径，收敛快、无跳数限制，适用于大型网络。","RIP 是基于链路状态算法的路由协议，使用 Dijkstra 算法计算最短路径。","OSPF 定期将整个路由表广播给邻居路由器，最大跳数为 15。"],"e":"RIP：距离矢量、跳数、≤15、UDP 520；OSPF：链路状态、开销、Dijkstra、IP 协议号 89。","id":157},{"ch":"ch4","t":"d","q":"解释 ICMP 协议的作用及其在实际网络中的应用实例。","a":["ICMP（网际控制报文协议）用于在 IP 主机、路由器之间传递控制消息和差错报告。","ICMP 不传输用户数据，而是用于报告目标不可达、网络拥塞、路由问题等差错信息。","ping 命令利用 ICMP 回显请求和回显应答报文来测试网络层的连通性。","tracert 命令利用 ICMP 超时报文来跟踪数据包所经过的路由路径。"],"bank":["ICMP（网际控制报文协议）用于在 IP 主机、路由器之间传递控制消息和差错报告。","ICMP 不传输用户数据，而是用于报告目标不可达、网络拥塞、路由问题等差错信息。","ping 命令利用 ICMP 回显请求和回显应答报文来测试网络层的连通性。","tracert 命令利用 ICMP 超时报文来跟踪数据包所经过的路由路径。","ICMP 负责将域名解析为 IP 地址。","ping 命令使用 UDP 报文测试传输层的连通性。"],"e":"ICMP 是网络层协议，ping/tracert 是其典型应用。","id":158},{"ch":"ch5","t":"s","q":"TCP 协议在传输层的主要功能是什么？","o":["提供无连接的服务","确保数据包按顺序到达","主要用于广播通信","不保证数据的可靠性"],"a":["确保数据包按顺序到达"],"e":"TCP 通过序列号、确认应答、重传保证按序可靠传输。","id":159},{"ch":"ch5","t":"s","q":"下列哪项不是 UDP 协议的特点？","o":["头部开销小","支持一对一、一对多和多对多通信","无需建立连接","提供可靠的数据传输"],"a":["提供可靠的数据传输"],"e":"UDP 不保证可靠性，可靠性由应用层处理。","id":160},{"ch":"ch5","t":"s","q":"在 TCP 协议中，用于确保数据可靠传输的机制是？","o":["校验和","序列号与确认应答","滑动窗口","端口号"],"a":["序列号与确认应答"],"e":"序列号 + 确认 + 超时重传是 TCP 可靠传输的核心。","id":161},{"ch":"ch5","t":"s","q":"在 TCP 三次握手过程中，客户端向服务器发送的第一个报文是？","o":["SYN","ACK","SEQ","FIN"],"a":["SYN"],"e":"第一次握手：客户端发 SYN。","id":162},{"ch":"ch5","t":"s","q":"TCP/IP 体系结构中的 UDP 协议所提供的服务是？","o":["链路层服务","网络层服务","应用层服务","传输层服务"],"a":["传输层服务"],"e":"UDP 是传输层协议。","id":163},{"ch":"ch5","t":"s","q":"如果对数据的实时性要求比较高，但对数据的准确性要求相对较低（如在线电影），一般可在传输层采用哪个协议？","o":["UDP","IP","TCP","FTP"],"a":["UDP"],"e":"UDP 无连接、延迟低，适合实时音视频。","id":164},{"ch":"ch5","t":"s","q":"OSI 的哪一层在系统之间提供可靠的、透明的数据传送，提供链路传输的错误恢复和流量控制？","o":["应用层","数据链路层","网络层","传输层"],"a":["传输层"],"e":"端到端可靠传输、差错恢复和流量控制是传输层职责。","id":165},{"ch":"ch5","t":"s","q":"在 OSI 模型中，负责将数据分段、传输以及重组的层是？","o":["数据链路层","应用层","传输层","网络层"],"a":["传输层"],"e":"传输层把报文分段（Segment）并重组。","id":166},{"ch":"ch5","t":"s","q":"在 TCP 三次握手的过程中，不包括以下哪一步？","o":["客户端直接发送携带数据的 ACK 包给服务器","客户端发送 SYN 包到服务器，并进入 SYN_SEND 状态","服务器收到 SYN 包，确认客户的 SYN（ACK），同时自己也发送一个 SYN 包（SYN+ACK）","客户端收到服务器的 SYN+ACK 包，向服务器发送确认包 ACK，双方进入 ESTABLISHED 状态"],"a":["客户端直接发送携带数据的 ACK 包给服务器"],"e":"第一次握手是 SYN，不是直接发 ACK。","id":167},{"ch":"ch5","t":"m","q":"考虑以下关于 TCP 和 UDP 协议的陈述，哪些是正确的？","o":["UDP 报头包含端口号，用于标识发送者和接收者的应用进程。","UDP 比 TCP 更适合需要顺序交付和流量控制的应用。","TCP 提供可靠的数据传输服务。","TCP 建立连接前需要三次握手过程。"],"a":["UDP 报头包含端口号，用于标识发送者和接收者的应用进程。","TCP 提供可靠的数据传输服务。","TCP 建立连接前需要三次握手过程。"],"e":"需要顺序交付和流量控制应选 TCP，B 错。","id":168},{"ch":"ch5","t":"m","q":"以下关于 TCP 三次握手的描述中，正确的选项有哪些？","o":["在 TCP 三次握手的第一步中，客户端发送 SYN 包到服务器，并进入 SYN_SEND 状态。","第二次握手只带 ACK，不带 SYN","三次握手的目的是协商 IP 地址","TCP 协议的第三次握手是客户端对服务器的 SYN-ACK 响应以 ACK 确认，连接建立完成。"],"a":["在 TCP 三次握手的第一步中，客户端发送 SYN 包到服务器，并进入 SYN_SEND 状态。","TCP 协议的第三次握手是客户端对服务器的 SYN-ACK 响应以 ACK 确认，连接建立完成。"],"e":"第二次握手服务器回 SYN+ACK，既带 SYN 也带 ACK；三次握手的目的是同步序号、确认双方收发能力，不是协商 IP 地址。","id":169},{"ch":"ch5","t":"j","q":"TCP 协议提供的是无连接的服务。","a":false,"e":"TCP 面向连接，UDP 无连接。","id":170},{"ch":"ch5","t":"j","q":"UDP 协议使用三次握手来建立连接。","a":false,"e":"UDP 无连接，不需要握手。","id":171},{"ch":"ch5","t":"j","q":"传输层的主要功能之一是实现端到端的数据传输。","a":true,"e":"传输层提供进程到进程的端到端通信。","id":172},{"ch":"ch5","t":"j","q":"TCP 和 UDP 都是传输层协议。","a":true,"e":"两者都是 TCP/IP 传输层协议。","id":173},{"ch":"ch5","t":"j","q":"传输层可以为应用层提供可靠的数据传输服务。","a":true,"e":"TCP 即为应用层提供可靠的字节流服务。","id":174},{"ch":"ch5","t":"j","q":"TCP 和 UDP 都提供了流量控制和拥塞控制功能。","a":false,"e":"只有 TCP 提供流量控制和拥塞控制，UDP 没有。","id":175},{"ch":"ch5","t":"j","q":"在 TCP 协议的三次握手过程中，第二次握手是服务器向客户端发送一个 SYN-ACK 标志的包，确认客户端的序列号并请求客户端进行确认。","a":true,"e":"第二次握手：SYN+ACK。","id":176},{"ch":"ch5","t":"j","q":"在 TCP/IP 模型中，传输层的 TCP 协议比 UDP 协议提供了更多的可靠性保障，包括流量控制和错误校验。","a":true,"e":"TCP 有流量控制、差错校验和重传机制。","id":177},{"ch":"ch5","t":"f","q":"TCP 是面向连接的，而 UDP 是____的。","a":["无连接"],"bank":["无连接","面向连接","可靠","字节流"],"e":"UDP 无连接、不可靠。","id":178},{"ch":"ch5","t":"f","q":"在 TCP/IP 模型中，负责建立端到端连接的是____协议。","a":["TCP"],"bank":["TCP","UDP","IP","ARP"],"e":"TCP 面向连接，通过三次握手建立连接。","id":179},{"ch":"ch4","t":"f","q":"在 TCP/IP 模型中，负责将数据包从源主机路由到目标主机的是____层。","a":["网络"],"bank":["网络","传输","应用","网络接口"],"e":"网际层（IP）负责路由和分组转发。","id":180},{"ch":"ch5","t":"f","q":"在 OSI 模型中，负责提供端到端透明数据传输服务的是第____层。","a":["4"],"bank":["4","3","2","7"],"e":"传输层是 OSI 第 4 层。","id":181},{"ch":"ch5","t":"f","q":"在 OSI 模型中，负责源端到目的端通信路径选择（路由）的是第____层。","a":["3"],"bank":["3","4","2","5"],"e":"网络层是 OSI 第 3 层，负责路径选择。","id":182},{"ch":"ch3","t":"f","q":"OSI 模型中负责流量控制和差错控制的数据链路层子层是____子层。","a":["LLC"],"bank":["LLC","MAC","LLC/MAC","物理"],"e":"LLC（逻辑链路控制）子层负责流量与差错控制；MAC 子层负责介质访问。","id":183},{"ch":"ch5","t":"d","q":"TCP 协议和 UDP 协议的主要区别是什么？","a":["TCP 是面向连接的、可靠的、基于字节流的传输层协议。","TCP 通过三次握手建立连接，并使用序列号、确认应答和重传机制保证数据按序、无差错地到达。","UDP 是无连接的、不可靠的、基于数据报的传输层协议。","UDP 无需建立连接，头部开销小、延迟低，适用于实时音视频等对实时性要求高的场景。"],"bank":["TCP 是面向连接的、可靠的、基于字节流的传输层协议。","TCP 通过三次握手建立连接，并使用序列号、确认应答和重传机制保证数据按序、无差错地到达。","UDP 是无连接的、不可靠的、基于数据报的传输层协议。","UDP 无需建立连接，头部开销小、延迟低，适用于实时音视频等对实时性要求高的场景。","TCP 无需建立连接即可发送数据，因此延迟比 UDP 更低。","UDP 通过三次握手建立连接，保证数据按序到达。"],"e":"对比维度：连接、可靠、开销、适用场景。","id":184},{"ch":"ch5","t":"d","q":"简述 TCP 三次握手的过程及其作用。","a":["第一次握手：客户端向服务器发送一个 SYN 报文（seq=x），进入 SYN_SENT 状态。","第二次握手：服务器收到 SYN 后，发送一个 SYN+ACK 报文（seq=y，ack=x+1）给客户端。","第三次握手：客户端收到 SYN+ACK 后，发送一个 ACK 报文（ack=y+1）给服务器，双方进入 ESTABLISHED 状态。","三次握手的作用是确认双方的发送和接收能力都正常，并同步双方的初始序列号，防止已失效的连接请求报文造成错误。"],"bank":["第一次握手：客户端向服务器发送一个 SYN 报文（seq=x），进入 SYN_SENT 状态。","第二次握手：服务器收到 SYN 后，发送一个 SYN+ACK 报文（seq=y，ack=x+1）给客户端。","第三次握手：客户端收到 SYN+ACK 后，发送一个 ACK 报文（ack=y+1）给服务器，双方进入 ESTABLISHED 状态。","三次握手的作用是确认双方的发送和接收能力都正常，并同步双方的初始序列号，防止已失效的连接请求报文造成错误。","第一次握手：服务器向客户端发送 SYN+ACK 报文，请求建立连接。","三次握手的作用只是让服务器确认客户端在线，与序列号同步无关。"],"e":"SYN → SYN+ACK → ACK。","id":185},{"ch":"ch6","t":"s","q":"在 TCP/IP 模型中，HTTP 协议属于哪一层？","o":["物理层","网络层","传输层","应用层"],"a":["应用层"],"e":"HTTP 是应用层协议。","id":186},{"ch":"ch6","t":"s","q":"在 OSI 七层模型中，哪一层负责处理电子邮件的发送与接收？","o":["物理层","数据链路层","会话层","应用层"],"a":["应用层"],"e":"SMTP/POP3/IMAP 均为应用层协议。","id":187},{"ch":"ch6","t":"s","q":"下列哪个协议不是应用层协议？","o":["FTP","SMTP","TCP","HTTP"],"a":["TCP"],"e":"TCP 是传输层协议。","id":188},{"ch":"ch6","t":"s","q":"DNS 的主要作用是什么？","o":["分配 IP 地址给设备","将域名转换成 IP 地址","加密网络通信","建立安全连接"],"a":["将域名转换成 IP 地址"],"e":"DNS：域名 → IP 地址；DHCP 才负责分配 IP。","id":189},{"ch":"ch6","t":"s","q":"在 TCP/IP 模型中，FTP 协议的主要功能是什么？","o":["文件传输","网页浏览","邮件发送","域名解析"],"a":["文件传输"],"e":"FTP 使用 20（数据）/21（控制）端口。","id":190},{"ch":"ch6","t":"s","q":"在 TCP/IP 模型的应用层中，哪个协议负责实现域名到 IP 地址的解析？","o":["SMTP","DNS","HTTP","FTP"],"a":["DNS"],"e":"DNS 使用 UDP/TCP 53 端口。","id":191},{"ch":"ch6","t":"s","q":"在应用层功能中，HTTP 与 HTTPS 的主要区别是什么？","o":["HTTP 是安全的通信协议，而 HTTPS 则不是。","HTTP 使用 TCP 端口 80，而 HTTPS 使用 UDP 端口 443。","HTTPS 在 HTTP 的基础上加入了 SSL/TLS 协议，提供了数据加密和身份验证。","HTTP 主要用于文件传输，而 HTTPS 主要用于网页浏览。"],"a":["HTTPS 在 HTTP 的基础上加入了 SSL/TLS 协议，提供了数据加密和身份验证。"],"e":"HTTP 80/TCP，HTTPS 443/TCP。","id":192},{"ch":"ch6","t":"s","q":"在应用层功能中，哪个协议主要用于文件传输服务？","o":["FTP","DNS","HTTP","SMTP"],"a":["FTP"],"e":"FTP（File Transfer Protocol）。","id":193},{"ch":"ch6","t":"s","q":"在应用层功能中，负责管理电子邮件传输（发送）的协议是？","o":["HTTP","TCP","SMTP","FTP"],"a":["SMTP"],"e":"SMTP 25 端口发送邮件，POP3 110 端口接收邮件。","id":194},{"ch":"ch6","t":"s","q":"在 OSI 模型中，应用层的主要功能是什么？","o":["处理端到端的错误恢复和流量控制","管理网络节点间的路由选择","提供数据加密和解密","为应用程序提供网络服务接口"],"a":["为应用程序提供网络服务接口"],"e":"应用层直接为用户的应用进程提供服务。","id":195},{"ch":"ch6","t":"s","q":"在应用层功能中，哪项技术主要用于实现不同网络间的通信协议转换？","o":["交换机","网关","防火墙","路由器"],"a":["网关"],"e":"网关可在高层实现协议转换。","id":196},{"ch":"ch6","t":"s","q":"在应用层功能中，用于实现网页超链接访问的协议是？","o":["FTP","SMTP","POP3","HTTP"],"a":["HTTP"],"e":"HTTP 用于网页浏览与资源传输。","id":197},{"ch":"ch6","t":"s","q":"在 Web 服务中，以下哪项功能描述属于应用层而非传输层或网络层的功能？","o":["确保数据的完整性通过 TCP 连接","管理网络设备间的流量控制","数据包路由选择","提供用户身份验证接口"],"a":["提供用户身份验证接口"],"e":"身份验证、业务逻辑属于应用层功能。","id":198},{"ch":"ch6","t":"m","q":"应用层功能中，以下哪些协议与文件传输或数据加密相关？","o":["SSH（Secure Shell）","FTP（File Transfer Protocol）","HTTPS（Hypertext Transfer Protocol Secure）","SMTP（Simple Mail Transfer Protocol）"],"a":["SSH（Secure Shell）","FTP（File Transfer Protocol）","HTTPS（Hypertext Transfer Protocol Secure）"],"e":"SMTP 是邮件传输协议。","id":199},{"ch":"ch6","t":"m","q":"应用层功能中，以下哪些协议与电子邮件服务和网络安全相关？","o":["HTTPS","SMTP","POP3","IMAP"],"a":["HTTPS","SMTP","POP3","IMAP"],"e":"HTTPS 保障安全，SMTP/POP3/IMAP 用于邮件收发。","id":200},{"ch":"ch6","t":"m","q":"在 Web 服务架构中，以下哪些功能直接体现了应用层对数据和信息处理的能力？","o":["TCP 连接的建立与断开","数据加密与解密","用户身份验证","网页内容的动态生成"],"a":["数据加密与解密","用户身份验证","网页内容的动态生成"],"e":"TCP 连接管理属于传输层。","id":201},{"ch":"ch6","t":"m","q":"在互联网应用中，以下哪些功能属于应用层的功能？","o":["数据加密与解密","网页内容的展示与布局设计","用户身份验证","网络设备之间的路由选择"],"a":["数据加密与解密","网页内容的展示与布局设计","用户身份验证"],"e":"路由选择属于网络层。","id":202},{"ch":"ch6","t":"j","q":"HTTP 协议属于应用层协议。","a":true,"e":"HTTP 工作在应用层。","id":203},{"ch":"ch6","t":"j","q":"SMTP 协议主要用于文件传输。","a":false,"e":"SMTP 用于发送电子邮件；FTP 才用于文件传输。","id":204},{"ch":"ch6","t":"j","q":"DNS 服务运行在网络层。","a":false,"e":"DNS 是应用层协议。","id":205},{"ch":"ch6","t":"j","q":"应用层直接处理物理信号的发送和接收。","a":false,"e":"物理信号由物理层处理。","id":206},{"ch":"ch6","t":"j","q":"HTTPS 通过 SSL/TLS 加密技术来保证数据的安全性。","a":true,"e":"HTTPS = HTTP + SSL/TLS。","id":207},{"ch":"ch6","t":"j","q":"在应用层功能中，SMTP 协议主要用于实现电子邮件的发送服务。","a":true,"e":"SMTP 25 端口发送邮件。","id":208},{"ch":"ch6","t":"j","q":"在应用层功能中，HTTP 协议主要用于实现网页浏览和资源传输。","a":true,"e":"HTTP 用于网页浏览和资源传输。","id":209},{"ch":"ch6","t":"j","q":"在应用层功能中，DNS 主要负责将域名解析为 IP 地址。","a":true,"e":"DNS 的核心功能。","id":210},{"ch":"ch6","t":"j","q":"应用层功能涉及处理用户界面显示与交互逻辑，但不包括数据压缩与解压操作。","a":false,"e":"数据压缩与解压也属于应用层（表示/应用）功能，题库答案为错误。","id":211},{"ch":"ch6","t":"j","q":"应用层功能负责处理数据加密与解密，以确保信息安全传输。","a":true,"e":"加密解密可在应用层/表示层完成。","id":212},{"ch":"ch6","t":"f","q":"DNS 的主要作用是将域名解析为____。","a":["IP 地址"],"bank":["IP 地址","MAC 地址","端口号","URL"],"e":"域名 → IP 地址。","id":213},{"ch":"ch6","t":"f","q":"DHCP 的主要作用是为主机自动分配____、子网掩码、默认网关等配置信息。","a":["IP 地址"],"bank":["IP 地址","MAC 地址","域名","端口号"],"e":"DHCP 自动分配 TCP/IP 配置。","id":214},{"ch":"ch6","t":"f","q":"DNS 协议使用的端口号是____，HTTPS 使用的端口号是____。","a":["53","443"],"bank":["53","443","80","25","110","21"],"e":"常用端口：DNS 53、HTTP 80、HTTPS 443、SMTP 25、POP3 110、FTP 20/21。","id":215},{"ch":"ch6","t":"f","q":"SMTP 协议使用的端口号是____，POP3 协议使用的端口号是____。","a":["25","110"],"bank":["25","110","21","23","69","161"],"e":"SMTP 25 发送邮件，POP3 110 接收邮件。","id":216},{"ch":"ch6","t":"f","q":"Telnet 协议使用的端口号是____，FTP 控制连接使用的端口号是____。","a":["23","21"],"bank":["23","21","22","20","25","53"],"e":"Telnet 23；FTP 21 控制、20 数据。","id":217},{"ch":"ch6","t":"d","q":"说明 HTTP 与 HTTPS 的主要区别。","a":["HTTP 是超文本传输协议，使用 TCP 80 端口，用于网页服务器与客户端之间的数据传输。","HTTPS 是在 HTTP 基础上加入 SSL/TLS 协议的安全版本，使用 TCP 443 端口。","HTTPS 通过对数据进行加密传输并验证服务器身份，保证数据在传输过程中的机密性和完整性。"],"bank":["HTTP 是超文本传输协议，使用 TCP 80 端口，用于网页服务器与客户端之间的数据传输。","HTTPS 是在 HTTP 基础上加入 SSL/TLS 协议的安全版本，使用 TCP 443 端口。","HTTPS 通过对数据进行加密传输并验证服务器身份，保证数据在传输过程中的机密性和完整性。","HTTP 使用 UDP 443 端口，HTTPS 使用 TCP 80 端口。","HTTPS 与 HTTP 的区别仅在于 HTTPS 的传输速度更快。"],"e":"HTTPS = HTTP + SSL/TLS，端口 443。","id":218},{"ch":"ch6","t":"d","q":"简述 DNS 与 DHCP 的功能。","a":["DNS（域名系统）的主要作用是将域名解析为对应的 IP 地址。","域名采用层次结构，从右到左依次为顶级域名、二级域名……主机名，各级之间用点分隔。","DHCP（动态主机配置协议）的主要作用是自动为主机分配 IP 地址、子网掩码、默认网关等配置信息。"],"bank":["DNS（域名系统）的主要作用是将域名解析为对应的 IP 地址。","域名采用层次结构，从右到左依次为顶级域名、二级域名……主机名，各级之间用点分隔。","DHCP（动态主机配置协议）的主要作用是自动为主机分配 IP 地址、子网掩码、默认网关等配置信息。","DNS 的主要作用是为主机自动分配 IP 地址。","DHCP 的主要作用是将域名解析为 IP 地址。"],"e":"DNS 管名字，DHCP 管地址。","id":219},{"ch":"ch4","t":"s","q":"IPv6 地址的长度是多少位？","o":["32 位","64 位","128 位","256 位"],"a":["128 位"],"e":"IPv6 地址长 128 位，是 IPv4（32 位）的 4 倍。","id":220},{"ch":"ch4","t":"s","q":"IPv6 的回环地址是？","o":["::1","127.0.0.1","::/128","fe80::1"],"a":["::1"],"e":"::1/128 是 IPv6 回环地址，相当于 IPv4 的 127.0.0.1；::/128 是未指定地址。","id":221},{"ch":"ch4","t":"j","q":"IPv6 地址中连续的全零组可以压缩成 ::，但一个地址里 :: 只能出现一次。","a":true,"e":":: 只能出现一次，否则无法确定每段零各占多少组。","id":222},{"ch":"ch4","t":"s","q":"IPv6 中用于链路本地自动配置的地址前缀是？","o":["fe80::/10","ff00::/8","2000::/3","::/128"],"a":["fe80::/10"],"e":"fe80::/10 是链路本地地址，自动配置、不被路由转发；ff00::/8 是组播地址。","id":223},{"ch":"ch4","t":"m","q":"关于 IPv6 的地址类型，以下说法正确的有？","o":["单播：一对一通信","任播：一对最近的一个","组播：一对多，取代 IPv4 的广播","IPv6 保留了广播地址"],"a":["单播：一对一通信","任播：一对最近的一个","组播：一对多，取代 IPv4 的广播"],"e":"IPv6 没有广播地址，组播取代了广播。","id":224},{"ch":"ch4","t":"s","q":"IPv6 不用子网掩码，用前缀长度表示网络位，常见的前缀长度是？","o":["/64","/24","/32","/128"],"a":["/64"],"e":"IPv6 常用 /64：前 64 位是网络前缀，后 64 位是接口 ID。","id":225},{"ch":"ch4","t":"j","q":"IPv4 向 IPv6 过渡可以使用双协议栈、隧道技术和协议转换（NAT-PT）。","a":true,"e":"三种过渡技术：双协议栈、隧道（6to4、GRE）、协议转换 NAT-PT。","id":226},{"ch":"ch4","t":"f","q":"IPv6 地址 2001:0db8:0000:0000:0000:0000:0000:0001 的压缩写法是____。","a":["2001:db8::1"],"bank":["2001:db8::1","2001:db8:1","2001::db8::1","2001:db8:::1"],"e":"去掉每组前导零，连续的全零组压缩成一个 ::。","id":227},{"ch":"ch4","t":"s","q":"多个内网私有 IP 共用一个公网 IP、靠端口号区分的 NAT 方式是？","o":["静态 NAT","动态 NAT","PAT（NAPT）端口复用","代理 ARP"],"a":["PAT（NAPT）端口复用"],"e":"PAT（overload）用端口号区分不同内网主机，最省公网地址，也最常用。","id":228},{"ch":"ch4","t":"s","q":"NAT 术语中，内网主机在内部网络里使用的私有 IP 地址称为？","o":["内部本地地址（Inside Local）","内部全局地址（Inside Global）","外部本地地址（Outside Local）","外部全局地址（Outside Global）"],"a":["内部本地地址（Inside Local）"],"e":"Inside Local 是内网主机在内部使用的私有地址；Inside Global 是它对外显示的公网地址。","id":229},{"ch":"ch4","t":"j","q":"配置 NAT 时，连接内网的接口设为 ip nat inside，连接外网的接口设为 ip nat outside。","a":true,"e":"NAT 配置先在接口上指明 inside / outside 方向。","id":230},{"ch":"ch4","t":"m","q":"关于 NAT 的分类，以下说法正确的有？","o":["静态 NAT：一个私网 IP 固定对应一个公网 IP，常用于对外发布服务器","动态 NAT：从公网地址池临时取一个地址，用完释放","PAT：多个私网 IP 共用一个公网 IP，靠端口号区分","NAT 能从根本上解决 IP 地址不足的问题"],"a":["静态 NAT：一个私网 IP 固定对应一个公网 IP，常用于对外发布服务器","动态 NAT：从公网地址池临时取一个地址，用完释放","PAT：多个私网 IP 共用一个公网 IP，靠端口号区分"],"e":"NAT 只是缓解地址不足，根本解决要靠 IPv6。","id":231},{"ch":"ch4","t":"f","q":"在 NAT 配置命令 ip nat inside source list 1 pool abc 的末尾加上____，表示启用端口复用（PAT）。","a":["overload"],"bank":["overload","inside","outside","static"],"e":"命令末尾加 overload 即为 PAT。","id":232},{"ch":"ch3","t":"s","q":"STP 生成树协议选举根桥的依据是？","o":["桥 ID 最小","桥 ID 最大","MAC 地址最大","端口数量最多"],"a":["桥 ID 最小"],"e":"桥 ID = 优先级 + MAC 地址，数值最小的交换机成为根桥，优先级默认 32768。","id":233},{"ch":"ch3","t":"s","q":"STP 的主要作用是？","o":["防止二层环路和广播风暴","分配 IP 地址","路由选择","地址转换"],"a":["防止二层环路和广播风暴"],"e":"冗余链路会形成环路，造成广播风暴和 MAC 表震荡，STP 逻辑上阻塞冗余端口。","id":234},{"ch":"ch3","t":"j","q":"STP 中既不是根端口也不是指定端口的其余端口会被置为阻塞状态，链路故障时可被激活恢复连通。","a":true,"e":"阻塞端口不转发数据帧，链路故障时重新计算并恢复转发。","id":235},{"ch":"ch3","t":"s","q":"STP 的快速版本 RSTP 对应的 IEEE 标准号是？","o":["802.1w","802.1Q","802.3ad","802.1D"],"a":["802.1w"],"e":"802.1D 是 STP，802.1w 是 RSTP，802.1Q 是 VLAN 标签，802.3ad 是链路聚合。","id":236},{"ch":"ch3","t":"f","q":"STP 中，桥 ID 由优先级和____地址两部分组成。","a":["MAC"],"bank":["MAC","IP","端口","VLAN"],"e":"桥 ID = 优先级 + MAC 地址。","id":237},{"ch":"ch3","t":"s","q":"链路聚合（LACP）对应的 IEEE 标准是？","o":["802.3ad","802.1Q","802.1w","802.11n"],"a":["802.3ad"],"e":"链路聚合 EtherChannel / LACP 的标准是 802.3ad。","id":238},{"ch":"ch3","t":"m","q":"链路聚合的作用包括？","o":["带宽叠加","提供链路冗余","流量负载分担","隔离广播域"],"a":["带宽叠加","提供链路冗余","流量负载分担"],"e":"链路聚合把多条物理链路捆成一条逻辑链路，不隔离广播域；隔离广播域靠 VLAN 或路由器。","id":239},{"ch":"ch3","t":"j","q":"链路聚合要求成员接口的速率、双工模式和 VLAN 配置一致。","a":true,"e":"成员口参数不一致无法加入聚合组。","id":240},{"ch":"ch3","t":"s","q":"802.1Q VLAN 标签的长度是？","o":["4 字节","8 字节","2 字节","16 字节"],"a":["4 字节"],"e":"802.1Q 在源 MAC 之后插入 4 字节标签，其中 12 位是 VLAN ID。","id":241},{"ch":"ch3","t":"s","q":"只属于一个 VLAN、发出的帧不带标签的交换机端口类型是？","o":["Access 口","Trunk 口","路由口","镜像口"],"a":["Access 口"],"e":"Access 口只属于一个 VLAN；Trunk 口承载多个 VLAN，帧带 802.1Q 标签。","id":242},{"ch":"ch3","t":"j","q":"不同 VLAN 之间的主机可以直接通信，不需要网关。","a":false,"e":"不同 VLAN 之间通信必须经过路由器或三层交换机（网关）。","id":243},{"ch":"ch3","t":"m","q":"关于 VLAN，以下说法正确的有？","o":["每个 VLAN 是一个独立广播域，能隔离广播","Trunk 口承载多个 VLAN，帧带 802.1Q 标签","VLAN 划分方式有按端口、按 MAC 地址、按 IP 子网","同一 VLAN 内的主机必须经过路由器才能通信"],"a":["每个 VLAN 是一个独立广播域，能隔离广播","Trunk 口承载多个 VLAN，帧带 802.1Q 标签","VLAN 划分方式有按端口、按 MAC 地址、按 IP 子网"],"e":"同一 VLAN 内的主机可直接通信；不同 VLAN 之间才需要网关。","id":244},{"ch":"ch2","t":"s","q":"带宽为 4 kHz、采用 16 种电平的无噪声信道，用奈奎斯特定理求出的极限速率是？","o":["32 kbps","16 kbps","64 kbps","8 kbps"],"a":["32 kbps"],"e":"C = 2W·log2(N) = 2×4000×log2(16) = 8000×4 = 32000 b/s = 32 kbps。","id":245},{"ch":"ch2","t":"s","q":"带宽为 1 MHz、信噪比为 30 dB 的信道，用香农公式求出的极限速率约为？","o":["10 Mbps","1 Mbps","30 Mbps","100 Mbps"],"a":["10 Mbps"],"e":"30 dB → S/N = 10^(30/10) = 1000；C = W·log2(1+S/N) ≈ 10^6×9.97 ≈ 10 Mbps。","id":246},{"ch":"ch2","t":"f","q":"信噪比为 20 dB 时，S/N 的值是____。","a":["100"],"bank":["100","10","20","1000"],"e":"dB = 10·log10(S/N)，20 dB → S/N = 10^2 = 100。","id":247},{"ch":"ch4","t":"f","q":"在 Cisco 路由器上配置静态路由的命令格式是 ip route 目的网段 掩码 ____。","a":["下一跳地址"],"bank":["下一跳地址","MAC 地址","端口号","子网号"],"e":"ip route 目的网段 掩码 下一跳地址（也可写成出接口）。","id":248},{"ch":"ch4","t":"f","q":"配置默认路由时，目的网段和掩码都写成____。","a":["0.0.0.0"],"bank":["0.0.0.0","255.255.255.0","127.0.0.1","255.255.255.255"],"e":"ip route 0.0.0.0 0.0.0.0 下一跳，匹配所有目的网络。","id":249},{"ch":"ch4","t":"s","q":"路由表里有多条路由都能匹配目的地址时，路由器优先选择？","o":["前缀最长的路由","最先配置的路由","默认路由","跳数最多的路由"],"a":["前缀最长的路由"],"e":"最长前缀匹配：明细子网优先于主网，主网优先于默认路由 0.0.0.0/0。","id":250},{"ch":"ch4","t":"s","q":"在 Cisco 路由器上查看路由表的命令是？","o":["show ip route","show ip interface","ipconfig /all","traceroute"],"a":["show ip route"],"e":"show ip route 查看路由表；ipconfig /all 是 Windows 命令。","id":251},{"ch":"ch6","t":"s","q":"SSH 加密远程登录使用的端口号是？","o":["22","23","21","443"],"a":["22"],"e":"SSH 22；Telnet 23 是明文登录；FTP 控制连接 21。","id":252},{"ch":"ch6","t":"s","q":"TFTP 使用的端口号和传输层协议是？","o":["69 UDP","69 TCP","21 TCP","161 UDP"],"a":["69 UDP"],"e":"TFTP 用 UDP 69 端口；FTP 用 TCP 20/21。","id":253},{"ch":"ch6","t":"s","q":"SNMP 网络管理使用的端口号是？","o":["161 UDP","161 TCP","69 UDP","53 UDP"],"a":["161 UDP"],"e":"SNMP 使用 UDP 161 端口。","id":254},{"ch":"ch6","t":"m","q":"关于常用端口号，以下对应正确的有？","o":["DNS 53","FTP 控制连接 21、数据连接 20","HTTPS 443","TFTP 69 TCP"],"a":["DNS 53","FTP 控制连接 21、数据连接 20","HTTPS 443"],"e":"TFTP 用 UDP 69，不是 TCP。","id":255}]</script>
+<script>
+(function () {
+'use strict';
+
+/* ================= data ================= */
+var BANK = JSON.parse(document.getElementById('bank').textContent);
+var CH = [['ch1', '计算机网络概述'], ['ch2', '物理层'], ['ch3', '数据链路层'], ['ch4', '网络层'], ['ch5', '传输层'], ['ch6', '应用层']];
+var CHNAME = {};
+CH.forEach(function (c) { CHNAME[c[0]] = c[1]; });
+var TNAME = { s: '单选', m: '多选', j: '判断', f: '选词填空', d: '选句填空' };
+var MODE_NAME = { seq: '顺序刷题', random: '随机刷题', wrong: '只刷错题', todo: '只刷未做', recite: '背题模式', fav: '收藏夹', single: '单题查看', search: '搜索结果' };
+var KEY = 'jwq_state_v1';
+var QBY = {};
+BANK.forEach(function (q) { QBY[q.id] = q; });
+var ALLIDS = BANK.map(function (q) { return q.id; });
+
+/* ================= state ================= */
+function defState() {
+  return { v: 1, ans: {}, wrong: [], fav: [], theme: 'dark', sub: { done: 0, right: 0 } };
+}
+function cleanIds(arr) {
+  if (!Array.isArray(arr)) return [];
+  var seen = {}, out = [];
+  arr.forEach(function (id) { if (QBY[id] && !seen[id]) { seen[id] = 1; out.push(id); } });
+  return out;
+}
+function load() {
+  var s = defState();
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        s.ans = (o.ans && typeof o.ans === 'object') ? o.ans : {};
+        s.wrong = cleanIds(o.wrong);
+        s.fav = cleanIds(o.fav);
+        s.theme = o.theme === 'light' ? 'light' : 'dark';
+        if (o.sub && typeof o.sub === 'object') {
+          s.sub = { done: o.sub.done | 0, right: o.sub.right | 0 };
+        }
+      }
+    }
+  } catch (e) {}
+  return s;
+}
+var S = load();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+
+/* ================= helpers ================= */
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function each(list, fn) { for (var i = 0; i < list.length; i++) fn(list[i], i); }
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function idsOf(ch) {
+  if (!ch || ch === 'all') return ALLIDS.slice();
+  return BANK.filter(function (q) { return q.ch === ch; }).map(function (q) { return q.id; });
+}
+function stat(ids) {
+  var done = 0, right = 0;
+  each(ids, function (id) {
+    var a = S.ans[id];
+    if (a) { done++; if (a.ok) right++; }
+  });
+  return { total: ids.length, done: done, right: right, rate: done ? Math.round(right * 100 / done) : 0 };
+}
+function ansText(q) {
+  if (q.t === 'j') return q.a ? '正确' : '错误';
+  return q.a.join('；');
+}
+var toastTimer = 0;
+function toast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('on'); }, 1800);
+}
+function modal(html) {
+  $('modal').innerHTML = html;
+  $('mask').classList.add('on');
+}
+function closeModal() { $('mask').classList.remove('on'); }
+function empty(title, sub, btn) {
+  return '<div class="card empty"><b>' + esc(title) + '</b><div>' + esc(sub || '') + '</div>' +
+    (btn || '') + '</div>';
+}
+
+/* ================= navigation ================= */
+var NAV = [
+  ['home', '首页', '<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/>'],
+  ['quiz', '刷题', '<path d="M5 6h14"/><path d="M5 12h14"/><path d="M5 18h9"/>'],
+  ['wrong', '错题', '<circle cx="12" cy="12" r="8"/><path d="M9.5 9.5l5 5"/><path d="M14.5 9.5l-5 5"/>'],
+  ['fav', '收藏', '<path d="M12 4l2.5 5 5.5.8-4 3.9.9 5.5L12 16.6 7.1 19.2l.9-5.5-4-3.9 5.5-.8z"/>'],
+  ['subnet', '子网', '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8"/><path d="M8 13h3"/><path d="M13 13h3"/><path d="M8 17h3"/><path d="M13 17h3"/>'],
+  ['ref', '速查', '<path d="M5 5h5a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5z"/><path d="M19 5h-5a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5z"/>'],
+  ['search', '搜索', '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>']
+];
+var cur = 'home';
+function buildNav() {
+  var t = '', b = '';
+  each(NAV, function (n) {
+    t += '<button class="tab" data-nav="' + n[0] + '">' + n[1] + '</button>';
+    b += '<button data-nav="' + n[0] + '"><svg viewBox="0 0 24 24">' + n[2] + '</svg><span>' + n[1] + '</span></button>';
+  });
+  $('tabs').innerHTML = t;
+  $('bbar').innerHTML = b;
+}
+function show(v) {
+  cur = v;
+  each(NAV, function (n) { $('v-' + n[0]).classList.toggle('on', n[0] === v); });
+  each(document.querySelectorAll('[data-nav]'), function (b) {
+    b.classList.toggle('on', b.getAttribute('data-nav') === v);
+  });
+  if (v === 'home') renderHome();
+  else if (v === 'quiz') renderQuiz();
+  else if (v === 'wrong') renderWrong();
+  else if (v === 'fav') renderFav();
+  else if (v === 'subnet') renderSubnet();
+  else if (v === 'ref') renderRef();
+  else if (v === 'search') renderSearch();
+  window.scrollTo(0, 0);
+}
+
+/* ================= home ================= */
+function statTile(k, v, small) {
+  return '<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + (small ? '<small>' + small + '</small>' : '') + '</div></div>';
+}
+function renderHome() {
+  var st = stat(ALLIDS);
+  var pct = Math.round(st.done * 100 / st.total);
+  var h = '';
+  h += '<div class="stats">';
+  h += statTile('总题数', BANK.length, '');
+  h += statTile('已做', st.done, ' / ' + BANK.length);
+  h += statTile('正确率', st.rate + '%', '');
+  h += statTile('错题', S.wrong.length, ' · 收藏 ' + S.fav.length);
+  h += '</div>';
+  h += '<div class="card" style="margin-top:14px"><div class="bar"><i style="width:' + pct + '%"></i></div>' +
+       '<div class="small muted" style="margin-top:8px">总进度 ' + st.done + ' / ' + st.total + '（' + pct + '%）</div></div>';
+
+  h += '<h2 class="sec">刷题模式</h2><div class="modes">';
+  [['seq', '顺序刷题'], ['random', '随机刷题'], ['wrong', '只刷错题'], ['todo', '只刷未做'], ['recite', '背题模式']].forEach(function (m) {
+    h += '<button class="btn' + (m[0] === 'seq' ? ' primary' : '') + '" data-act="mode" data-mode="' + m[0] + '">' + m[1] + '</button>';
+  });
+  h += '</div>';
+
+  h += '<h2 class="sec">章节</h2><div class="grid chs">';
+  CH.forEach(function (c, i) {
+    var s = stat(idsOf(c[0]));
+    var p = s.total ? Math.round(s.done * 100 / s.total) : 0;
+    h += '<div class="card chcard"><div class="top"><span class="no">CH' + (i + 1) + '</span><h3>' + c[1] + '</h3></div>' +
+         '<div class="meta"><span>' + s.total + ' 题 · 已做 ' + s.done + '</span><span>正确率 ' + s.rate + '%</span></div>' +
+         '<div class="bar jade"><i style="width:' + p + '%"></i></div>' +
+         '<div class="acts">' +
+         '<button class="btn sm primary" data-act="ch-quiz" data-ch="' + c[0] + '">刷本章</button>' +
+         '<button class="btn sm" data-act="ch-recite" data-ch="' + c[0] + '">背本章</button>' +
+         '<button class="btn sm ghost danger" data-act="ch-reset" data-ch="' + c[0] + '">重置</button>' +
+         '</div></div>';
+  });
+  h += '</div>';
+
+  h += '<h2 class="sec">工具</h2><div class="modes">';
+  h += '<button class="btn" data-act="go-subnet">子网计算训练</button>';
+  h += '<button class="btn" data-act="go-ref">知识点速查</button>';
+  h += '<button class="btn" data-act="go-search">搜索题目</button>';
+  h += '<button class="btn" data-act="backup">导出 / 导入进度</button>';
+  h += '</div>';
+  $('v-home').innerHTML = h;
+}
+
+/* ================= quiz ================= */
+var quiz = null;
+function startQuiz(mode, ch, title, ids, pos) {
+  var list = ids;
+  if (!list) {
+    list = idsOf(ch);
+    if (mode === 'wrong') {
+      list = S.wrong.filter(function (id) { return !ch || ch === 'all' || QBY[id].ch === ch; });
+    } else if (mode === 'todo') {
+      list = list.filter(function (id) { return !S.ans[id]; });
+    } else if (mode === 'random') {
+      list = shuffle(list);
+    }
+  }
+  quiz = { mode: mode, ch: ch || 'all', title: title || MODE_NAME[mode] || '', ids: list, pos: pos || 0, st: {} };
+  show('quiz');
+}
+function curQ() { return quiz && quiz.ids.length ? QBY[quiz.ids[quiz.pos]] : null; }
+function qstate(q) {
+  var s = quiz.st[q.id];
+  if (!s) {
+    s = { sel: null, done: false, ok: false };
+    if (q.t === 'm') s.sel = [];
+    if (q.t === 'f' || q.t === 'd') { s.sel = []; for (var i = 0; i < q.a.length; i++) s.sel.push(''); }
+    quiz.st[q.id] = s;
+  }
+  return s;
+}
+function renderQuiz() {
+  var box = $('v-quiz');
+  if (!quiz) {
+    box.innerHTML = empty('还没有开始刷题', '从首页选一个模式或章节开始。',
+      '<div style="margin-top:14px"><button class="btn primary" data-act="mode" data-mode="seq">顺序刷题</button></div>');
+    return;
+  }
+  if (!quiz.ids.length) {
+    box.innerHTML = empty(quiz.title + '：没有符合条件的题', '错题本为空，或所有题都做过了。',
+      '<div style="margin-top:14px"><button class="btn primary" data-nav="home">回首页</button></div>');
+    return;
+  }
+  var q = curQ();
+  var s = qstate(q);
+  var recite = quiz.mode === 'recite';
+  var showAns = recite || s.done;
+  var last = S.ans[q.id];
+  var h = '';
+  h += '<div class="card">';
+  h += '<div class="qhead"><span class="tag t">' + TNAME[q.t] + '</span><span class="tag">' + CHNAME[q.ch] + '</span><span class="tag">第 ' + q.id + ' 题</span>';
+  if (last && !showAns) h += '<span class="tag ' + (last.ok ? 'ok' : 'bad') + '">上次' + (last.ok ? '答对' : '答错') + '</span>';
+  if (s.done) h += '<span class="tag ' + (s.ok ? 'ok' : 'bad') + '">' + (s.ok ? '已答对' : '已答错') + '</span>';
+  h += '<span class="qpos">' + (quiz.pos + 1) + ' / ' + quiz.ids.length + '</span></div>';
+  h += '<div class="qmode"><span>' + esc(quiz.title) + '</span></div>';
+  h += '<div class="bar" style="margin-bottom:14px"><i style="width:' + Math.round((quiz.pos + 1) * 100 / quiz.ids.length) + '%"></i></div>';
+
+  if (q.t === 'f' || q.t === 'd') h += fillBody(q, s, showAns);
+  else {
+    h += '<div class="qtext">' + esc(q.q) + '</div>';
+    h += optList(q, s, showAns);
+  }
+
+  if (showAns) h += feedback(q, s, recite);
+
+  h += '<div class="qacts">';
+  h += '<button class="btn" data-act="prev"' + (quiz.pos === 0 ? ' disabled' : '') + '>上一题</button>';
+  if (!showAns) h += '<button class="btn primary" data-act="submit">提交</button>';
+  h += '<button class="btn" data-act="next">下一题</button>';
+  h += '<span class="sp"></span>';
+  h += '<button class="btn ghost" data-act="fav">' + (S.fav.indexOf(q.id) >= 0 ? '★ 已收藏' : '☆ 收藏') + '</button>';
+  h += '</div>';
+  h += '<div class="kbd">键盘：1-9 选项 · Enter 提交 / 下一题 · ← → 翻题</div>';
+  h += '</div>';
+  box.innerHTML = h;
+}
+function optList(q, s, showAns) {
+  var opts = q.t === 'j' ? [{ v: true, t: '正确' }, { v: false, t: '错误' }] : q.o.map(function (t) { return { v: t, t: t }; });
+  var ans = q.t === 'j' ? [q.a] : q.a;
+  var h = '<div class="opts">';
+  each(opts, function (o, i) {
+    var sel = q.t === 'm' ? s.sel.indexOf(o.v) >= 0 : s.sel === o.v;
+    var cls = 'opt';
+    if (sel) cls += ' sel';
+    if (showAns) {
+      if (ans.indexOf(o.v) >= 0) cls += ' right';
+      else if (sel) cls += ' wrong';
+      cls += ' lock';
+    }
+    h += '<button class="' + cls + '" data-act="opt" data-i="' + i + '"><span class="key">' + (i + 1) + '</span><span>' + esc(o.t) + '</span></button>';
+  });
+  return h + '</div>';
+}
+function slotHtml(q, s, i, showAns, big) {
+  var v = s.sel[i] || '';
+  var cls = 'slot' + (big ? ' big' : '') + (v ? ' filled' : '');
+  if (showAns) cls += (v === q.a[i]) ? ' right' : ' wrong';
+  var label = v ? esc(v) : '第 ' + (i + 1) + ' 空';
+  if (big) label = (i + 1) + '. ' + label;
+  return '<button class="' + cls + '" data-act="slot" data-i="' + i + '">' + label + '</button>';
+}
+function fillBody(q, s, showAns) {
+  var parts = q.q.split(/_{2,}/);
+  var inline = parts.length - 1 === q.a.length;
+  var h = '<div class="qtext">';
+  var i;
+  if (inline) {
+    for (i = 0; i < parts.length; i++) {
+      h += esc(parts[i]);
+      if (i < parts.length - 1) h += slotHtml(q, s, i, showAns, false);
+    }
+    h += '</div>';
+  } else {
+    h += esc(q.q) + '</div>';
+    for (i = 0; i < q.a.length; i++) h += slotHtml(q, s, i, showAns, true);
+  }
+  h += '<div class="bank"><div class="lbl">候选（点选填入空格，点空格可撤回）</div>';
+  each(q.bank, function (w, k) {
+    var used = s.sel.indexOf(w) >= 0;
+    h += '<button class="chip' + (used ? ' used' : '') + '" data-act="chip" data-i="' + k + '"><span class="key">' + (k + 1) + '</span><span>' + esc(w) + '</span></button>';
+  });
+  h += '</div>';
+  return h;
+}
+function feedback(q, s, recite) {
+  var cls = recite ? '' : (s.ok ? ' ok' : ' bad');
+  var res = recite ? '背题模式' : (s.ok ? '回答正确' : '回答错误');
+  var ans;
+  if ((q.t === 'f' || q.t === 'd') && q.a.length > 1) {
+    ans = '<ol style="margin:6px 0 0;padding-left:22px">';
+    each(q.a, function (x) { ans += '<li>' + esc(x) + '</li>'; });
+    ans += '</ol>';
+  } else {
+    ans = esc(ansText(q));
+  }
+  return '<div class="fb' + cls + '"><div class="res">' + res + '</div>' +
+    '<div class="ans">正确答案：' + ans + '</div>' +
+    (q.e ? '<div class="exp">解析：' + esc(q.e) + '</div>' : '') + '</div>';
+}
+function judge(q, s) {
+  if (q.t === 's' || q.t === 'j') return s.sel === q.a[0] || s.sel === q.a;
+  if (q.t === 'm') {
+    if (s.sel.length !== q.a.length) return false;
+    for (var i = 0; i < s.sel.length; i++) if (q.a.indexOf(s.sel[i]) < 0) return false;
+    return true;
+  }
+  for (var k = 0; k < q.a.length; k++) if (s.sel[k] !== q.a[k]) return false;
+  return true;
+}
+function submit() {
+  var q = curQ();
+  if (!q || quiz.mode === 'recite') return;
+  var s = qstate(q);
+  if (s.done) return;
+  if (q.t === 's' || q.t === 'j') { if (s.sel === null) { toast('先选一个选项'); return; } }
+  else if (q.t === 'm') { if (!s.sel.length) { toast('先选选项'); return; } }
+  else if (s.sel.indexOf('') >= 0) { toast('还有空格没填'); return; }
+  s.ok = judge(q, s);
+  s.done = true;
+  S.ans[q.id] = { ok: s.ok ? 1 : 0, ts: Date.now() };
+  if (!s.ok && S.wrong.indexOf(q.id) < 0) S.wrong.push(q.id);
+  save();
+  renderQuiz();
+}
+function pick(i) {
+  var q = curQ();
+  if (!q || quiz.mode === 'recite') return;
+  var s = qstate(q);
+  if (s.done) return;
+  if (q.t === 's') { if (q.o[i] === undefined) return; s.sel = q.o[i]; }
+  else if (q.t === 'j') { if (i > 1) return; s.sel = (i === 0); }
+  else if (q.t === 'm') {
+    var o = q.o[i];
+    if (o === undefined) return;
+    var k = s.sel.indexOf(o);
+    if (k >= 0) s.sel.splice(k, 1); else s.sel.push(o);
+  } else {
+    var w = q.bank[i];
+    if (w === undefined) return;
+    if (s.sel.indexOf(w) >= 0) { toast('这个词已经用过了'); return; }
+    var idx = s.sel.indexOf('');
+    if (idx < 0) { toast('空格已填满，点空格可撤回'); return; }
+    s.sel[idx] = w;
+  }
+  renderQuiz();
+}
+function unpick(i) {
+  var q = curQ();
+  if (!q || quiz.mode === 'recite') return;
+  var s = qstate(q);
+  if (s.done || (q.t !== 'f' && q.t !== 'd')) return;
+  s.sel[i] = '';
+  renderQuiz();
+}
+function move(d) {
+  if (!quiz || !quiz.ids.length) return;
+  var p = quiz.pos + d;
+  if (p < 0) { toast('已经是第一题'); return; }
+  if (p >= quiz.ids.length) { toast('已经是最后一题'); return; }
+  quiz.pos = p;
+  renderQuiz();
+  window.scrollTo(0, 0);
+}
+function toggleFav(id) {
+  var k = S.fav.indexOf(id);
+  if (k >= 0) { S.fav.splice(k, 1); toast('已取消收藏'); }
+  else { S.fav.push(id); toast('已加入收藏'); }
+  save();
+}
+
+/* ================= wrong book / favorites ================= */
+function itemHtml(q, act, actName) {
+  return '<div class="card item"><div class="hd"><span class="tag t">' + TNAME[q.t] + '</span><span class="tag">第 ' + q.id + ' 题</span><span class="tag">' + CHNAME[q.ch] + '</span></div>' +
+    '<div class="q">' + esc(q.q) + '</div>' +
+    '<div class="a">答案：<b>' + esc(ansText(q)) + '</b></div>' +
+    (q.e ? '<div class="a">解析：' + esc(q.e) + '</div>' : '') +
+    '<div class="acts"><button class="btn sm" data-act="open-q" data-id="' + q.id + '">查看</button>' +
+    '<button class="btn sm danger" data-act="' + act + '" data-id="' + q.id + '">' + actName + '</button></div></div>';
+}
+function renderWrong() {
+  var box = $('v-wrong');
+  if (!S.wrong.length) {
+    box.innerHTML = empty('错题本是空的', '答错的题会自动收进来，可在这里逐题移出或清空。');
+    return;
+  }
+  var h = '<div class="rowhead"><h3>错题本 · ' + S.wrong.length + ' 题</h3><span class="sp"></span>' +
+    '<button class="btn sm primary" data-act="wrong-quiz">刷错题</button>' +
+    '<button class="btn sm danger" data-act="wrong-clear">清空</button></div>';
+  CH.forEach(function (c) {
+    var ids = S.wrong.filter(function (id) { return QBY[id].ch === c[0]; });
+    if (!ids.length) return;
+    h += '<div class="rowhead"><h3>' + c[1] + '</h3><span class="tag">' + ids.length + ' 题</span></div>';
+    each(ids, function (id) { h += itemHtml(QBY[id], 'wrong-remove', '移出'); });
+  });
+  box.innerHTML = h;
+}
+function renderFav() {
+  var box = $('v-fav');
+  if (!S.fav.length) {
+    box.innerHTML = empty('收藏夹是空的', '刷题时点“☆ 收藏”，考前可以只刷收藏的题。');
+    return;
+  }
+  var h = '<div class="rowhead"><h3>收藏夹 · ' + S.fav.length + ' 题</h3><span class="sp"></span>' +
+    '<button class="btn sm primary" data-act="fav-quiz">刷收藏</button></div>';
+  each(S.fav, function (id) { h += itemHtml(QBY[id], 'fav-remove', '取消收藏'); });
+  box.innerHTML = h;
+}
+
+/* ================= search ================= */
+var lastQuery = '';
+var lastHits = [];
+function blob(q) {
+  return [q.q].concat(q.o || [], q.a, [q.e || ''], q.bank || []).join('\n').toLowerCase();
+}
+function hl(text, kw) {
+  var i = String(text).toLowerCase().indexOf(kw.toLowerCase());
+  if (i < 0) return esc(text);
+  return esc(text.slice(0, i)) + '<span class="hl">' + esc(text.slice(i, i + kw.length)) + '</span>' + esc(text.slice(i + kw.length));
+}
+function renderSearch() {
+  var box = $('v-search');
+  box.innerHTML = '<h2 class="sec">搜索题目</h2>' +
+    '<div class="searchbar"><input class="input" id="sinput" placeholder="输入关键词，例如 VLAN、端口、三次握手、掩码" autocomplete="off"></div>' +
+    '<div id="sres" class="small muted" style="margin:14px 0 10px"></div><div id="slist"></div>';
+  var inp = $('sinput');
+  var timer = 0;
+  inp.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(runSearch, 120);
+  });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runSearch(); } });
+  if (lastQuery) { inp.value = lastQuery; runSearch(); }
+  else { $('sres').textContent = '共 ' + BANK.length + ' 题，可搜题干、选项、答案和解析。'; }
+}
+function runSearch() {
+  var kw = $('sinput').value.trim();
+  lastQuery = kw;
+  if (!kw) { $('sres').textContent = '共 ' + BANK.length + ' 题，可搜题干、选项、答案和解析。'; $('slist').innerHTML = ''; lastHits = []; return; }
+  var low = kw.toLowerCase();
+  var hits = BANK.filter(function (q) { return blob(q).indexOf(low) >= 0; });
+  lastHits = hits.map(function (q) { return q.id; });
+  $('sres').textContent = '找到 ' + hits.length + ' 题' + (hits.length ? '，点结果直接跳到该题。' : '，换个关键词试试。');
+  var h = '';
+  each(hits.slice(0, 200), function (q, i) {
+    var extra = q.o ? q.o.join(' / ') : (q.bank ? q.bank.join(' / ') : '');
+    if (extra.length > 120) extra = extra.slice(0, 120) + '…';
+    h += '<div class="card item"><div class="hd"><span class="tag t">' + TNAME[q.t] + '</span><span class="tag">第 ' + q.id + ' 题</span><span class="tag">' + CHNAME[q.ch] + '</span></div>' +
+      '<div class="q">' + hl(q.q, kw) + '</div>' +
+      (extra ? '<div class="a">' + hl(extra, kw) + '</div>' : '') +
+      '<div class="acts"><button class="btn sm primary" data-act="open-hit" data-i="' + i + '">做这题</button></div></div>';
+  });
+  $('slist').innerHTML = h;
+}
+
+/* ================= backup ================= */
+function openBackup() {
+  modal('<h3>进度备份</h3><p>进度保存在本机浏览器（localStorage）。换电脑或清缓存之前，先导出 JSON 备份；要恢复时导入即可。</p>' +
+    '<div class="acts"><button class="btn danger" data-act="reset-all">重置全部</button><span class="sp" style="flex:1"></span>' +
+    '<button class="btn" data-act="import">导入进度</button>' +
+    '<button class="btn primary" data-act="export">导出进度</button>' +
+    '<button class="btn ghost" data-act="modal-close">关闭</button></div>' +
+    '<input type="file" id="impfile" accept=".json,application/json" hidden>');
+  $('impfile').addEventListener('change', onImportFile);
+}
+function exportState() {
+  var data = JSON.stringify({ app: 'jwq', v: 1, exported: new Date().toISOString(), state: S }, null, 2);
+  var blob = new Blob([data], { type: 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '计网刷题-进度.json';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+  toast('已导出进度文件');
+}
+function onImportFile(e) {
+  var f = e.target.files && e.target.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function () {
+    try {
+      var o = JSON.parse(r.result);
+      var st = (o && o.state) ? o.state : o;
+      if (!st || typeof st.ans !== 'object') throw new Error('bad');
+      S.ans = st.ans || {};
+      S.wrong = cleanIds(st.wrong);
+      S.fav = cleanIds(st.fav);
+      if (st.sub) S.sub = { done: st.sub.done | 0, right: st.sub.right | 0 };
+      save();
+      closeModal();
+      applyTheme();
+      show(cur);
+      toast('进度已导入');
+    } catch (err) {
+      toast('文件格式不对，导入失败');
+    }
+  };
+  r.readAsText(f, 'utf-8');
+}
+
+/* ================= theme ================= */
+var ICON_MOON = '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>';
+var ICON_SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>';
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', S.theme);
+  $('themeIcon').innerHTML = S.theme === 'dark' ? ICON_MOON : ICON_SUN;
+}
+
+/* ================= events ================= */
+function blurActive() {
+  var a = document.activeElement;
+  if (a && a !== document.body && a.blur) a.blur();
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-act],[data-nav]') : null;
+  if (e.target === $('mask')) { closeModal(); return; }
+  if (!t) return;
+  var nav = t.getAttribute('data-nav');
+  if (nav) { show(nav); return; }
+  var act = t.getAttribute('data-act');
+  var id = parseInt(t.getAttribute('data-id'), 10);
+  if (act === 'mode') startQuiz(t.getAttribute('data-mode'), 'all');
+  else if (act === 'ch-quiz') startQuiz('seq', t.getAttribute('data-ch'));
+  else if (act === 'ch-recite') startQuiz('recite', t.getAttribute('data-ch'));
+  else if (act === 'ch-reset') {
+    var ch = t.getAttribute('data-ch');
+    if (!confirm('重置「' + CHNAME[ch] + '」的做题记录？错题本和收藏不受影响。')) return;
+    each(idsOf(ch), function (qid) { delete S.ans[qid]; });
+    save(); renderHome(); toast('已重置本章');
+  }
+  else if (act === 'go-search') show('search');
+  else if (act === 'go-subnet') show('subnet');
+  else if (act === 'go-ref') show('ref');
+  else if (act === 'backup') openBackup();
+  else if (act === 'theme') {
+    S.theme = S.theme === 'dark' ? 'light' : 'dark';
+    save(); applyTheme();
+  }
+  else if (act === 'opt' || act === 'chip') { pick(parseInt(t.getAttribute('data-i'), 10)); blurActive(); }
+  else if (act === 'slot') { unpick(parseInt(t.getAttribute('data-i'), 10)); blurActive(); }
+  else if (act === 'submit') { submit(); blurActive(); }
+  else if (act === 'prev') { move(-1); blurActive(); }
+  else if (act === 'next') { move(1); blurActive(); }
+  else if (act === 'fav') { if (curQ()) { toggleFav(curQ().id); renderQuiz(); } blurActive(); }
+  else if (act === 'open-q') { var q = QBY[id]; if (q) startQuiz('single', q.ch, '单题查看', [id], 0); }
+  else if (act === 'open-hit') { startQuiz('search', 'all', '搜索：' + lastQuery, lastHits.slice(), parseInt(t.getAttribute('data-i'), 10)); }
+  else if (act === 'wrong-remove') {
+    var k = S.wrong.indexOf(id);
+    if (k >= 0) { S.wrong.splice(k, 1); save(); renderWrong(); toast('已移出错题本'); }
+  }
+  else if (act === 'wrong-clear') {
+    if (!confirm('清空错题本？共 ' + S.wrong.length + ' 题。')) return;
+    S.wrong = []; save(); renderWrong(); toast('错题本已清空');
+  }
+  else if (act === 'wrong-quiz') startQuiz('wrong', 'all');
+  else if (act === 'fav-remove') { toggleFav(id); renderFav(); }
+  else if (act === 'fav-quiz') startQuiz('fav', 'all', '收藏夹', S.fav.slice(), 0);
+  else if (act === 'export') exportState();
+  else if (act === 'import') $('impfile').click();
+  else if (act === 'reset-all') {
+    if (!confirm('重置全部进度？做题记录、错题本、收藏都会清空。')) return;
+    var th = S.theme;
+    S = defState(); S.theme = th; save(); closeModal(); show('home'); toast('已重置全部进度');
+  }
+  else if (act === 'modal-close') closeModal();
+  else if (act === 'sub-type' || act === 'sub-new' || act === 'sub-grade' || act === 'sub-show') subnetAct(act, t);
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (cur !== 'quiz' || !quiz || !quiz.ids.length) return;
+  var tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || e.ctrlKey || e.metaKey || e.altKey) return;
+  if ($('mask').classList.contains('on')) return;
+  var k = e.key;
+  if (k === 'ArrowLeft') { e.preventDefault(); move(-1); }
+  else if (k === 'ArrowRight') { e.preventDefault(); move(1); }
+  else if (k === 'Enter') {
+    e.preventDefault();
+    var q = curQ();
+    var s = qstate(q);
+    if (quiz.mode === 'recite' || s.done) move(1); else submit();
+  }
+  else if (/^[1-9]$/.test(k)) { e.preventDefault(); pick(parseInt(k, 10) - 1); }
+});
+
+/* ================= subnet trainer ================= */
+var sub = { type: 1, q: null, graded: false, vals: {}, result: null, allOk: false };
+
+function rnd(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function ip2int(ip) {
+  var p = ip.split('.');
+  return (((+p[0]) << 24) | ((+p[1]) << 16) | ((+p[2]) << 8) | (+p[3])) >>> 0;
+}
+function int2ip(n) {
+  return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+}
+function maskOf(p) { return (0xFFFFFFFF << (32 - p)) >>> 0; }
+
+function newSub(type) {
+  sub.type = type;
+  sub.graded = false;
+  sub.vals = {};
+  sub.result = null;
+  sub.allOk = false;
+  /* 首字节固定取 C 类范围 192~223，不会出现 10.x / 172.x */
+  var first = rnd(192, 223);
+  var second = rnd(0, 255);
+  var third = rnd(0, 255);
+  var base = ip2int(first + '.' + second + '.' + third + '.0');
+  if (type === 1) {
+    var p = rnd(25, 30);
+    var hostBits = 32 - p;
+    var block = Math.pow(2, hostBits);
+    var host = rnd(1, block - 2);
+    var ipInt = (base + host) >>> 0;
+    var m = maskOf(p);
+    var net = (ipInt & m) >>> 0;
+    var bc = (net + block - 1) >>> 0;
+    sub.q = {
+      type: 1, ip: int2ip(ipInt), prefix: p, mask: int2ip(m), hostBits: hostBits, block: block,
+      borrow: p - 24, subnets: Math.pow(2, p - 24), hosts: block - 2,
+      net: int2ip(net), bc: int2ip(bc), first: int2ip(net + 1), last: int2ip(bc - 1)
+    };
+  } else {
+    var H = [2, 4, 6, 10, 14, 20, 28, 30, 50, 60, 100, 120][rnd(0, 11)];
+    var h = 2;
+    while (Math.pow(2, h) - 2 < H) h++;
+    var n = 8 - h;
+    var p2 = 24 + n;
+    var total = Math.pow(2, n);
+    var blk = Math.pow(2, h);
+    var k = rnd(1, total);
+    var net2 = (base + (k - 1) * blk) >>> 0;
+    var bc2 = (net2 + blk - 1) >>> 0;
+    sub.q = {
+      type: 2, net24: first + '.' + second + '.' + third + '.0', H: H, h: h, hostBits: h, block: blk,
+      borrow: n, prefix: p2, mask: int2ip(maskOf(p2)), subnets: total, hosts: blk - 2, k: k,
+      net: int2ip(net2), bc: int2ip(bc2), first: int2ip(net2 + 1), last: int2ip(bc2 - 1)
+    };
+  }
+}
+
+function subFields(q) {
+  if (q.type === 1) {
+    return [
+      ['borrow', '借位数（位）', 'int', q.borrow],
+      ['subnets', '子网数（个）', 'int', q.subnets],
+      ['hosts', '每子网可用主机数（台）', 'int', q.hosts],
+      ['net', '网络地址', 'ip', q.net],
+      ['bc', '广播地址', 'ip', q.bc],
+      ['range', '可用范围（首 ~ 末）', 'range', q.first + ' ~ ' + q.last]
+    ];
+  }
+  return [
+    ['h', '主机位（位）', 'int', q.h],
+    ['borrow', '借位数（位）', 'int', q.borrow],
+    ['mask', '子网掩码', 'ip', q.mask],
+    ['prefix', '前缀长度（写 27 或 /27 都算对）', 'prefix', q.prefix],
+    ['net', '第 ' + q.k + ' 个子网的网络地址', 'ip', q.net],
+    ['bc', '第 ' + q.k + ' 个子网的广播地址', 'ip', q.bc],
+    ['range', '第 ' + q.k + ' 个子网的可用范围（首 ~ 末）', 'range', q.first + ' ~ ' + q.last]
+  ];
+}
+
+function normIp(s) {
+  var m = String(s).trim().match(/^(\d{1,3})\s*\.\s*(\d{1,3})\s*\.\s*(\d{1,3})\s*\.\s*(\d{1,3})$/);
+  if (!m) return null;
+  var o = [+m[1], +m[2], +m[3], +m[4]];
+  for (var i = 0; i < 4; i++) if (o[i] > 255) return null;
+  return o.join('.');
+}
+function normInt(s) {
+  var m = String(s).trim().match(/^\d+$/);
+  return m ? parseInt(m[0], 10) : null;
+}
+function normPrefix(s) {
+  var m = String(s).trim().match(/^\/?\s*(\d{1,2})$/);
+  return m ? parseInt(m[1], 10) : null;
+}
+function normRange(s) {
+  var parts = String(s).trim().split(/[\s~～\-—,，、到至]+/);
+  var out = [];
+  each(parts, function (p) { if (p) out.push(p); });
+  if (out.length !== 2) return null;
+  var a = normIp(out[0]), b = normIp(out[1]);
+  return (a && b) ? a + ' ~ ' + b : null;
+}
+function checkField(kind, val, expect) {
+  var v;
+  if (kind === 'int') v = normInt(val);
+  else if (kind === 'ip') v = normIp(val);
+  else if (kind === 'prefix') v = normPrefix(val);
+  else v = normRange(val);
+  return v !== null && v === expect;
+}
+
+function octBits(s) {
+  var out = [];
+  for (var i = 0; i < s.length; i += 8) out.push(s.slice(i, i + 8));
+  return out.join('.');
+}
+function bitsHtml(q) {
+  var p = q.prefix;
+  var ipInt = ip2int(q.type === 1 ? q.ip : q.net);
+  var bin = ipInt.toString(2);
+  while (bin.length < 32) bin = '0' + bin;
+  return '网络位 <span class="n">' + octBits(bin.slice(0, p)) + '</span> ｜ 主机位 <span class="h">' + octBits(bin.slice(p)) + '</span>';
+}
+
+function subSteps(q) {
+  var s = [];
+  if (q.type === 1) {
+    var last = q.ip.split('.')[3];
+    var maskLast = q.mask.split('.')[3];
+    var start = Math.floor(last / q.block) * q.block;
+    s.push('第 1 步　掩码换算：/' + q.prefix + ' = ' + q.mask + '；块大小 = 256 − ' + maskLast + ' = ' + q.block + '。');
+    s.push('第 2 步　借位数 = ' + q.prefix + ' − 24 = ' + q.borrow + ' 位；子网数 = 2^' + q.borrow + ' = ' + q.subnets + '。');
+    s.push('第 3 步　主机位 = 32 − ' + q.prefix + ' = ' + q.hostBits + ' 位；每子网可用主机 = 2^' + q.hostBits + ' − 2 = ' + q.hosts + '。');
+    s.push('第 4 步　定位所在块：第四字节 ' + last + ' ÷ ' + q.block + '，落在 ' + start + ' ~ ' + (start + q.block - 1) + ' 这一块。');
+    s.push('第 5 步　网络地址 ' + q.net + '；广播地址 ' + q.bc + '；可用范围 ' + q.first + ' ~ ' + q.last + '。');
+    s.push('自检　' + last + ' AND ' + maskLast + ' = ' + (last & maskLast) + '，与网络地址末字节一致。');
+  } else {
+    s.push('第 1 步　定主机位：2^h − 2 ≥ ' + q.H + ' → h = ' + q.h + '（每子网可用 ' + q.hosts + ' 台）。');
+    s.push('第 2 步　算借位：C 类主机位 8 位，借 8 − ' + q.h + ' = ' + q.borrow + ' 位；子网数 = 2^' + q.borrow + ' = ' + q.subnets + '。');
+    s.push('第 3 步　写掩码：前缀 /' + q.prefix + ' = ' + q.mask + '；块大小 = ' + q.block + '。');
+    s.push('第 4 步　第 ' + q.k + ' 个子网 = ' + q.net24 + ' + (' + q.k + ' − 1) × ' + q.block + ' → 网络地址 ' + q.net + '。');
+    s.push('第 5 步　广播地址 ' + q.bc + '；可用范围 ' + q.first + ' ~ ' + q.last + '。');
+  }
+  return s;
+}
+
+function renderSubnet() {
+  if (!sub.q) newSub(sub.type);
+  var q = sub.q;
+  var h = '<h2 class="sec">子网计算训练</h2><div class="card">';
+  h += '<div class="qhead">' +
+    '<button class="btn sm' + (q.type === 1 ? ' primary' : '') + '" data-act="sub-type" data-t="1">类型 1 · 给 IP + 掩码</button>' +
+    '<button class="btn sm' + (q.type === 2 ? ' primary' : '') + '" data-act="sub-type" data-t="2">类型 2 · 给网段 + 主机数</button>' +
+    '<span class="sp" style="flex:1"></span><span class="score">已练 ' + S.sub.done + ' · 全对 ' + S.sub.right + '</span></div>';
+  if (q.type === 1) {
+    h += '<div class="small muted" style="margin-top:16px">已知 IP 地址和掩码，求这个 IP 所在的子网信息：</div>';
+    h += '<div class="subq">' + q.ip + '/' + q.prefix + '<span class="muted" style="font-weight:400">　（掩码 ' + q.mask + '）</span></div>';
+    h += '<div class="bits">' + bitsHtml(q) + '</div>';
+  } else {
+    h += '<div class="small muted" style="margin-top:16px">已知 C 类网段和每个子网最少主机数，求划分方案：</div>';
+    h += '<div class="subq">' + q.net24 + '/24<span class="muted" style="font-weight:400">　每子网至少 ' + q.H + ' 台主机</span></div>';
+    if (sub.graded) h += '<div class="bits">' + bitsHtml(q) + '</div>';
+  }
+  h += '<div class="fields">';
+  each(subFields(q), function (f) {
+    var st = sub.result ? sub.result[f[0]] : null;
+    var cls = 'field' + (st ? (st.ok ? ' good' : ' bad') : '');
+    var val = sub.vals[f[0]] || '';
+    h += '<div class="' + cls + '"><label for="sf-' + f[0] + '">' + f[1] + '</label>' +
+      '<input id="sf-' + f[0] + '" data-f="' + f[0] + '" value="' + esc(val) + '" autocomplete="off" spellcheck="false" inputmode="' + (f[2] === 'int' || f[2] === 'prefix' ? 'numeric' : 'text') + '"' + (sub.graded ? ' disabled' : '') + '>' +
+      '<div class="fix">' + (st ? (st.ok ? '✓ 正确' : '✗ 应为 ' + esc(String(f[3]))) : '') + '</div></div>';
+  });
+  h += '</div>';
+  h += '<div class="qacts">';
+  if (sub.graded) h += '<button class="btn primary" data-act="sub-new">下一题</button>';
+  else h += '<button class="btn primary" data-act="sub-grade">判分</button>';
+  h += '<button class="btn" data-act="sub-new">换一题</button>';
+  h += '<span class="sp"></span>';
+  h += '<span class="small muted">回车判分 · IP 前后有空格不算错 · 前缀写 27 或 /27 都行</span>';
+  h += '</div>';
+  if (sub.graded) {
+    var right = 0;
+    each(subFields(q), function (f) { if (sub.result[f[0]].ok) right++; });
+    var total = subFields(q).length;
+    h += '<div class="fb ' + (sub.allOk ? 'ok' : 'bad') + '"><div class="res">' +
+      (sub.allOk ? '全部正确' : '答对 ' + right + ' / ' + total + ' 项') + '</div>' +
+      '<div class="ans">解题步骤</div><ol class="steps">';
+    each(subSteps(q), function (t) { h += '<li>' + esc(t) + '</li>'; });
+    h += '</ol></div>';
+  }
+  h += '</div>';
+  $('v-subnet').innerHTML = h;
+}
+
+function gradeSub() {
+  var q = sub.q;
+  if (!q || sub.graded) return;
+  var all = true;
+  var res = {};
+  each(subFields(q), function (f) {
+    var el = $('sf-' + f[0]);
+    var v = el ? el.value : '';
+    sub.vals[f[0]] = v;
+    var ok = checkField(f[2], v, f[3]);
+    res[f[0]] = { ok: ok, val: v };
+    if (!ok) all = false;
+  });
+  sub.result = res;
+  sub.graded = true;
+  sub.allOk = all;
+  S.sub.done++;
+  if (all) S.sub.right++;
+  save();
+  renderSubnet();
+}
+
+function subnetAct(act, t) {
+  if (act === 'sub-type') {
+    sub.type = parseInt(t.getAttribute('data-t'), 10) || 1;
+    newSub(sub.type);
+    renderSubnet();
+  } else if (act === 'sub-new') {
+    newSub(sub.type);
+    renderSubnet();
+  } else if (act === 'sub-grade') {
+    gradeSub();
+  }
+}
+document.addEventListener('keydown', function (e) {
+  if (cur !== 'subnet' || e.key !== 'Enter') return;
+  var tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag !== 'input') return;
+  e.preventDefault();
+  if (sub.graded) { newSub(sub.type); renderSubnet(); } else gradeSub();
+});
+
+/* ================= reference ================= */
+function tbl(head, rows) {
+  var h = '<div class="tblwrap"><table><thead><tr>';
+  each(head, function (x) { h += '<th>' + x + '</th>'; });
+  h += '</tr></thead><tbody>';
+  each(rows, function (r) {
+    h += '<tr>';
+    each(r, function (c, i) { h += '<td' + (i === 0 ? '' : ' class="mono"') + '>' + c + '</td>'; });
+    h += '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+function ul(items) {
+  var h = '<ul>';
+  each(items, function (x) { h += '<li>' + x + '</li>'; });
+  return h + '</ul>';
+}
+var REFS = [
+  ['OSI 七层功能', tbl(['层', 'PDU', '主要功能', '典型协议'], [
+    ['物理层', '比特', '传原始比特流；定义机械、电气、功能、规程特性', 'RJ45、光纤、双绞线'],
+    ['数据链路层', '帧', '成帧、差错检测（CRC）、流量控制、介质访问控制；相邻节点可靠传输', 'MAC、ARP、VLAN、STP'],
+    ['网络层', '分组', '逻辑寻址（IP）、路由选择、分组转发；不同网络互联', 'IP、ICMP、RIP、OSPF'],
+    ['传输层', '段', '端到端通信、分段与重组、端口标识、流量/差错控制', 'TCP、UDP'],
+    ['会话层', '报文', '建立、管理、终止会话', '—'],
+    ['表示层', '报文', '格式转换、加密解密、压缩', '—'],
+    ['应用层', '报文', '为应用程序提供网络服务接口', 'HTTP、FTP、DNS、SMTP、DHCP']
+  ]) + '<div class="small muted" style="margin-top:8px">TCP/IP 四层：网络接口层、网络层、传输层、应用层。OSI 是理论参考模型，实际互联网按 TCP/IP 构建。</div>'],
+
+  ['IP 地址分类', tbl(['类', '第一字节', '默认掩码', '用途'], [
+    ['A', '1~126', '/8 = 255.0.0.0', '大型网'],
+    ['B', '128~191', '/16 = 255.255.0.0', '中型网'],
+    ['C', '192~223', '/24 = 255.255.255.0', '小型网'],
+    ['D', '224~239', '—', '组播'],
+    ['E', '240~255', '—', '保留实验']
+  ]) + ul([
+    '私有地址：10.0.0.0/8、172.16.0.0~172.31.255.255、192.168.0.0/16，不出公网，配 NAT。',
+    '特殊地址：127.x.x.x 回环（127.0.0.1）；169.254.x.x DHCP 失败自动地址；255.255.255.255 受限广播。',
+    '主机位全 0 = 网络地址，主机位全 1 = 广播地址，都不能配给主机。'
+  ])],
+
+  ['常用端口', tbl(['服务', '端口', '协议', '说明'], [
+    ['ftp-data', '20', 'TCP', 'FTP 数据连接'],
+    ['ftp', '21', 'TCP', 'FTP 控制连接'],
+    ['ssh', '22', 'TCP', '加密远程登录'],
+    ['telnet', '23', 'TCP', '明文远程登录'],
+    ['smtp', '25', 'TCP', '发邮件'],
+    ['dns', '53', 'UDP/TCP', '域名解析'],
+    ['tftp', '69', 'UDP', '小文件传输'],
+    ['http', '80', 'TCP', '网页浏览'],
+    ['pop3', '110', 'TCP', '收邮件'],
+    ['snmp', '161', 'UDP', '网络管理'],
+    ['https', '443', 'TCP', '加密网页'],
+    ['rip', '520', 'UDP', '路由信息协议']
+  ]) + '<div class="small muted" style="margin-top:8px">背法：21/20 FTP，22 SSH，23 Telnet，25 SMTP，53 DNS，69 TFTP（UDP），80 HTTP，110 POP3，161 SNMP（UDP），443 HTTPS，520 RIP（UDP）。</div>'],
+
+  ['T568A / T568B 线序', '<div class="kv"><b>T568B</b><span>白橙、橙、白绿、蓝、白蓝、绿、白棕、棕（默认标准）</span>' +
+    '<b>T568A</b><span>白绿、绿、白橙、蓝、白蓝、橙、白棕、棕</span></div>' +
+    '<div class="seq">T568B 第 1 针 白橙 ｜ 第 3、6 针 白绿、绿</div>' + ul([
+    '区别只在橙、绿两对线（线对 2 和线对 3）互换。',
+    '直通线：两端同标准（B-B），连不同类设备（电脑↔交换机、交换机↔路由器）。',
+    '交叉线：一端 T568A、一端 T568B，连同类设备（交换机↔交换机、电脑↔电脑）。',
+    '现代网卡和交换机支持 Auto-MDIX，自动翻转。'
+  ])],
+
+  ['子网掩码对照（C 类）', tbl(['前缀', '掩码', '块大小', '子网数', '可用主机'], [
+    ['/24', '255.255.255.0', '1', '1', '254'],
+    ['/25', '255.255.255.128', '128', '2', '126'],
+    ['/26', '255.255.255.192', '64', '4', '62'],
+    ['/27', '255.255.255.224', '32', '8', '30'],
+    ['/28', '255.255.255.240', '16', '16', '14'],
+    ['/29', '255.255.255.248', '8', '32', '6'],
+    ['/30', '255.255.255.252', '4', '64', '2']
+  ]) + '<div class="small muted" style="margin-top:8px">掩码末字节序列：128 / 192 / 224 / 240 / 248 / 252 / 254 / 255。块大小 = 256 − 掩码末字节。</div>'],
+
+  ['子网划分步骤', '<div class="kv"><b>核心公式</b><span>借 n 位 → 子网数 = 2^n；剩 m 位主机位 → 可用主机 = 2^m − 2</span>' +
+    '<b>网络地址</b><span>IP AND 掩码；也等于所在块的起点</span>' +
+    '<b>广播地址</b><span>下一块起点 − 1</span></div>' +
+    '<div class="small muted" style="margin:12px 0 4px">类型 1（给 IP + 掩码）</div>' + ul([
+    '掩码换算：/26 = 255.255.255.192；块大小 = 256 − 192 = 64。',
+    '定位所在块：第四字节 70 ÷ 64，落在 64~127 这一块。',
+    '网络地址 192.168.10.64；广播地址 192.168.10.127；可用 192.168.10.65 ~ 192.168.10.126。',
+    '主机位 6 位 → 2^6 − 2 = 62 台；借 2 位 → 2^2 = 4 个子网。'
+  ]) + '<div class="small muted" style="margin:12px 0 4px">类型 2（给网段 + 每子网主机数）</div>' + ul([
+    '定主机位：2^h − 2 ≥ H → 取最小的 h。',
+    '算借位：C 类主机位 8 位，借 8 − h 位。',
+    '写掩码：前缀 = 24 + 借位；块大小 = 2^h。',
+    '第 k 个子网 = 网段 + (k − 1) × 块大小；广播 = 网络地址 + 块大小 − 1。'
+  ])],
+
+  ['TCP / UDP 对比', tbl(['对比项', 'TCP', 'UDP'], [
+    ['连接', '面向连接（三次握手）', '无连接'],
+    ['可靠性', '可靠：确认 + 重传 + 排序', '不可靠：不确认、不重传'],
+    ['顺序', '按序到达', '不保证顺序'],
+    ['控制', '流量控制、拥塞控制', '无'],
+    ['首部', '20 字节起', '8 字节'],
+    ['适用', '网页、文件传输、邮件', '音视频流、DNS、TFTP、实时游戏']
+  ])],
+
+  ['RIP / OSPF 对比', tbl(['对比项', 'RIP', 'OSPF'], [
+    ['算法', '距离矢量', '链路状态（SPF / Dijkstra）'],
+    ['度量', '跳数', '链路开销'],
+    ['上限', '最大 15 跳，16 不可达', '无跳数限制'],
+    ['更新', '每 30 s 以广播/组播把整张路由表发给邻居', '泛洪 LSA 建 LSDB，触发更新'],
+    ['承载', 'UDP 520', 'IP 协议号 89'],
+    ['收敛', '慢', '快'],
+    ['适用', '小型网络', '大型网络（分区域，骨干区域 0）']
+  ]) + '<div class="small muted" style="margin-top:8px">RIP 防环：水平分割、毒性逆转。路由表匹配顺序：最长前缀优先（明细子网 → 主网 → 默认路由 0.0.0.0/0）。</div>'],
+
+  ['TCP 三次握手', ul([
+    '第一次：客户端发 SYN，进入 SYN_SENT。',
+    '第二次：服务器回 SYN + ACK，进入 SYN_RCVD。',
+    '第三次：客户端回 ACK，双方进入 ESTABLISHED，连接建立。'
+  ]) + '<div class="small muted" style="margin:8px 0 4px">作用</div>' + ul([
+    '同步双方的初始序号。',
+    '确认双方收发能力都正常。',
+    '防止历史重复连接。'
+  ]) + '<div class="small muted" style="margin-top:8px">四次挥手：FIN → ACK → FIN → ACK，TIME_WAIT 后关闭。第二次握手既带 SYN 也带 ACK。</div>'],
+
+  ['信道容量公式', '<div class="kv"><b>奈奎斯特</b><span>无噪声：C = 2W·log2(N)，W 带宽（Hz），N 电平数</span>' +
+    '<b>香农</b><span>有噪声：C = W·log2(1 + S/N)，S/N 为信噪比</span>' +
+    '<b>分贝换算</b><span>dB = 10·log10(S/N)；30 dB → S/N = 1000</span></div>' + ul([
+    '例：W = 4 kHz，N = 16 → C = 2 × 4000 × 4 = 32 kbps。',
+    '例：W = 1 MHz，30 dB → C = 10^6 × log2(1001) ≈ 10 Mbps。',
+    '结论：带宽或信噪比越大，极限速率越高。'
+  ])],
+
+  ['VLAN / STP / 链路聚合', '<div class="kv"><b>VLAN</b><span>交换机上划分逻辑子网，每个 VLAN 是一个独立广播域，隔离广播；划分方式有按端口（最常用）、按 MAC、按 IP 子网</span>' +
+    '<b>Access 口</b><span>只属于一个 VLAN，帧不带标签</span>' +
+    '<b>Trunk 口</b><span>承载多个 VLAN，帧带 802.1Q 标签（4 字节，插在源 MAC 之后）</span>' +
+    '<b>VLAN 间</b><span>必须经路由器或三层交换机（网关）才能通信</span>' +
+    '<b>STP</b><span>防环路和广播风暴；桥 ID = 优先级（默认 32768）+ MAC，桥 ID 最小者为根桥；其余端口阻塞，链路故障时激活</span>' +
+    '<b>RSTP</b><span>802.1w，STP 的快速版本，收敛更快</span>' +
+    '<b>链路聚合</b><span>EtherChannel / LACP（802.3ad）：多条物理链路捆成一条逻辑链路，带宽叠加并提供冗余；成员口速率、双工、VLAN 配置要一致</span></div>'],
+
+  ['NAT', '<div class="kv"><b>作用</b><span>私有地址 ↔ 公有地址转换，省公网 IP 并隐藏内网</span>' +
+    '<b>Inside Local</b><span>内网主机在内部使用的私有 IP</span>' +
+    '<b>Inside Global</b><span>内网主机对外显示的公网 IP</span>' +
+    '<b>静态 NAT</b><span>一个私网 IP 固定对应一个公网 IP，用于对外发布服务器</span>' +
+    '<b>动态 NAT</b><span>从公网地址池临时取一个，用完释放</span>' +
+    '<b>PAT / NAPT</b><span>多个私网 IP 共用一个公网 IP，靠端口号区分，最常用</span></div>' + ul([
+    '配置：内网接口 ip nat inside，外网接口 ip nat outside。',
+    '静态：ip nat inside source static 私网IP 公网IP。',
+    '动态：access-list 匹配内网网段 → ip nat pool 名称 起 止 netmask 掩码 → ip nat inside source list 编号 pool 名称。',
+    'PAT：在上一条命令末尾加 overload。',
+    '局限：破坏端到端透明性，FTP、VoIP 需要 ALG；只是缓解地址不足，根本解决靠 IPv6。'
+  ])],
+
+  ['IPv6', '<div class="kv"><b>长度</b><span>128 位，冒号十六进制，8 组 4 位</span>' +
+    '<b>压缩</b><span>每组前导零可省；连续全零组写成 ::，一个地址里 :: 只能出现一次。例 2001:0db8:0000:…:0001 = 2001:db8::1</span>' +
+    '<b>::1</b><span>回环地址，相当于 127.0.0.1</span>' +
+    '<b>::/128</b><span>未指定地址</span>' +
+    '<b>fe80::/10</b><span>链路本地地址，自动配置，不被路由</span>' +
+    '<b>ff00::/8</b><span>组播地址</span>' +
+    '<b>类型</b><span>单播（一对一）、任播（一对最近的一个）、组播（一对多）；没有广播</span>' +
+    '<b>前缀</b><span>不用掩码，用 /n；常见 /64，前 64 位网络前缀，后 64 位接口 ID</span>' +
+    '<b>过渡</b><span>双协议栈、隧道（6to4、GRE）、协议转换 NAT-PT</span></div>']
+];
+function renderRef() {
+  var box = $('v-ref');
+  if (box.getAttribute('data-built') === '1') return;
+  var h = '<h2 class="sec">知识点速查</h2><div class="refgrid">';
+  each(REFS, function (r) {
+    h += '<div class="card ref"><h3>' + r[0] + '</h3>' + r[1] + '</div>';
+  });
+  h += '</div><div class="small muted" style="margin-top:16px">内容整理自《计算机网络复习总结》，并补入 IPv6、NAT、STP、链路聚合、VLAN、信道容量公式等考点。</div>';
+  box.innerHTML = h;
+  box.setAttribute('data-built', '1');
+}
+
+/* ================= init ================= */
+buildNav();
+applyTheme();
+$('brandSub').textContent = '计算机网络 · ' + BANK.length + ' 题';
+var hash = (location.hash || '').replace(/^#\/?/, '');
+if (hash === 'seq' || hash === 'random' || hash === 'recite' || hash === 'todo' || hash === 'wrong') startQuiz(hash, 'all');
+else if (hash === 'subnet' || hash === 'ref' || hash === 'search' || hash === 'fav' || hash === 'wrongbook') show(hash === 'wrongbook' ? 'wrong' : hash);
+else show('home');
+})();
+
+</script>
+</body>
+</html>
