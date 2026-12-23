@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-subject="ai">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0e1117">
+<meta name="description" content="人工智能基础与数据采集期末复习刷题站">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="期末刷题">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>期末刷题 · 人工智能与数据采集</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="header">
+  <div class="wrap topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 4.5h6a2.5 2.5 0 0 1 2.5 2.5v11.5A2 2 0 0 0 11.5 17H5z"/><path d="M19 4.5h-6A2.5 2.5 0 0 0 10.5 7v11.5A2 2 0 0 1 12.5 17H19z"/><path d="M8.5 9h2M8.5 12h2"/></svg>
+      </div>
+      <div class="bt">
+        <b>期末刷题</b>
+        <span id="subjectSub">人工智能基础</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="iconbtn" id="btnBackup" type="button" aria-label="备份与恢复" title="备份与恢复">
+        <svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 19h14"/></svg>
+      </button>
+      <button class="iconbtn" id="btnTheme" type="button" aria-label="切换深浅主题" title="切换深浅主题">
+        <svg viewBox="0 0 24 24" id="themeIcon"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap subbar">
+    <div class="seg" id="subjects" role="tablist" aria-label="选择科目"></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="view" id="v-home"></section>
+    <section class="view" id="v-quiz"></section>
+    <section class="view" id="v-wrong"></section>
+    <section class="view" id="v-fav"></section>
+    <section class="view" id="v-search"></section>
+  </div>
+</main>
+
+<nav class="bottombar" id="bbar" aria-label="主导航"></nav>
+<div class="mask" id="mask" role="dialog" aria-modal="true" aria-label="备份与恢复"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input id="impfile" type="file" accept=".json,application/json" hidden>
+
+<script src="data-ai.js"></script>
+<script src="data-dc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
