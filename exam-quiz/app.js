@@ -925,7 +925,7 @@
     if (!('serviceWorker' in navigator)) return;
     if (!/^https?:$/.test(location.protocol)) return;
     var reg = function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=4').catch(function () {});
     };
     if (document.readyState === 'complete') reg();
     else window.addEventListener('load', reg);
