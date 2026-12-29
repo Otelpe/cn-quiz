@@ -2,7 +2,7 @@
   'use strict';
 
   var BANKS = window.EXAM_BANKS || {};
-  var SUBJECTS = ['ai', 'dc'];
+  var SUBJECTS = ['ai', 'dc', 'sz'];
   var KEY = 'exam_review_v2';
   var TNAME = { s: '单选', m: '多选', j: '判断', f: '填空', short: '简答', code: '代码填空' };
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
@@ -37,7 +37,7 @@
   function $(id) { return document.getElementById(id); }
 
   function defSubj() { return { ans: {}, wrong: [], fav: [] }; }
-  function defState() { return { v: 2, theme: '', subject: 'ai', subjects: { ai: defSubj(), dc: defSubj() } }; }
+  function defState() { return { v: 2, theme: '', subject: 'ai', subjects: { ai: defSubj(), dc: defSubj(), sz: defSubj() } }; }
 
   function cleanSubj(s, bank) {
     var out = defSubj();

@@ -1,4 +1,4 @@
-const CACHE = 'exam-review-v2';
+const CACHE = 'exam-review-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   './app.js',
   './data-ai.js',
   './data-dc.js',
+  './data-sz.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png'
