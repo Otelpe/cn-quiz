@@ -17,6 +17,7 @@
     shuffle: '<path d="M4 7h3l10 10h3"/><path d="M17 4l3 3-3 3"/><path d="M4 17h3l3-3"/><path d="M17 14l3 3-3 3"/>',
     todo: '<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/>',
     recite: '<path d="M5 5h5a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5z"/><path d="M19 5h-5a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5z"/>',
+    cram: '<path d="M13 2 5 14h6l-1 8 8-12h-6z"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     chevron: '<path d="M9 5l7 7-7 7"/>',
     close: '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
@@ -151,6 +152,7 @@
     var nav = [
       ['home', '首页', ICON.home],
       ['quiz', '刷题', ICON.quiz],
+      ['cram', '急救', ICON.cram],
       ['wrong', '错题', ICON.wrong],
       ['fav', '收藏', ICON.fav],
       ['search', '搜索', ICON.search]
@@ -182,6 +184,7 @@
     });
     if (view === 'home') renderHome();
     else if (view === 'quiz') renderQuiz();
+    else if (view === 'cram') renderCram();
     else if (view === 'wrong') renderWrong();
     else if (view === 'fav') renderFav();
     else if (view === 'search') renderSearch();
@@ -288,6 +291,12 @@
       modeButton('todo', '只刷未做', 'todo', '') +
       modeButton('recite', '背题模式', 'recite', '直接看答案') +
       '</div>';
+
+    h += '<div class="sec-head"><h2>考前急救</h2></div>';
+    h += '<button type="button" class="card cram-entry" data-act="go-cram">' +
+      '<span class="cram-entry-ico">' + icon('cram') + '</span>' +
+      '<span class="cram-entry-txt"><b>急救速览</b><small>题目、答案与解析，考前快速通读</small></span>' +
+      '<span class="cram-entry-go">开始</span></button>';
 
     h += '<div class="sec-head"><h2>知识模块</h2><span class="sp"></span><span class="cnt">' + b.chapters.length + ' 个</span></div>';
     h += '<div class="chapter-list">';
@@ -752,12 +761,37 @@
     if (k >= 0) { st[field].splice(k, 1); save(); updateBadge(); }
   }
 
+  /* ---------------- cram ---------------- */
+  function renderCram() {
+    var box = $('v-cram');
+    var b = bank();
+    var h = '<div class="rowhead"><h3>急救速览</h3><span class="tag">' + b.questions.length + ' 题</span></div>' +
+      '<p class="cram-intro">题目、正确答案和解析放在一起，按知识模块连续排列，适合考前快速过一遍。</p>';
+    b.chapters.forEach(function (c) {
+      var qs = b.questions.filter(function (q) { return q.ch === c.id; });
+      if (!qs.length) return;
+      h += '<div class="sec-head"><h2>' + esc(c.name) + '</h2><span class="sp"></span><span class="cnt">' + qs.length + ' 题</span></div>';
+      qs.forEach(function (q) {
+        h += '<article class="card cram-card">' +
+          '<div class="cram-top"><span class="cram-id">#' + q.id + '</span>' +
+          '<span class="tag t">' + TNAME[q.t] + '</span></div>' +
+          (q.title ? '<div class="qtitle">' + esc(q.title) + '</div>' : '') +
+          '<div class="cram-q">' + esc(q.q) + '</div>' +
+          (q.t === 'code' ? codeHtml(q) : '') +
+          '<div class="cram-a"><span class="cram-lbl">正确答案</span><div class="cram-val">' + esc(answerText(q)) + '</div></div>' +
+          (q.e ? '<div class="cram-e"><span class="cram-lbl">解析</span><div>' + esc(q.e) + '</div></div>' : '') +
+          '</article>';
+      });
+    });
+    box.innerHTML = h;
+  }
+
   /* ---------------- backup ---------------- */
   function openBackup() {
     $('modal').innerHTML =
       '<div class="modal-head"><h3>备份与恢复</h3><span style="flex:1"></span>' +
       '<button type="button" class="iconbtn" data-act="modal-close" aria-label="关闭">' + icon('close') + '</button></div>' +
-      '<p>进度保存在当前浏览器中。更换设备或清理浏览器数据前，建议先导出备份。备份包含两门科目的进度、错题与收藏。</p>' +
+      '<p>进度保存在当前浏览器中。更换设备或清理浏览器数据前，建议先导出备份。备份包含各科进度、错题与收藏。</p>' +
       '<div class="btns">' +
       '<button type="button" class="btn primary wide" data-act="export">' + icon('download') + '导出进度 JSON</button>' +
       '<button type="button" class="btn wide" data-act="import">' + icon('upload') + '导入进度 JSON</button>' +
@@ -854,6 +888,7 @@
     else if (act === 'next') move(1);
     else if (act === 'fav') toggleFav();
     else if (act === 'go-home') show('home');
+    else if (act === 'go-cram') show('cram');
     else if (act === 'open-q') openQuestion(+t.getAttribute('data-id'));
     else if (act === 'wrong-remove') { removeFrom('wrong', +t.getAttribute('data-id')); renderWrong(); toast('已移出错题本'); }
     else if (act === 'fav-remove') { removeFrom('fav', +t.getAttribute('data-id')); renderFav(); toast('已取消收藏'); }
@@ -925,7 +960,7 @@
     if (!('serviceWorker' in navigator)) return;
     if (!/^https?:$/.test(location.protocol)) return;
     var reg = function () {
-      navigator.serviceWorker.register('sw.js?v=4').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=5').catch(function () {});
     };
     if (document.readyState === 'complete') reg();
     else window.addEventListener('load', reg);
