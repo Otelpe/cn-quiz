@@ -2,7 +2,7 @@
   'use strict';
 
   var BANKS = window.EXAM_BANKS || {};
-  var SUBJECTS = ['ai', 'dc', 'sz'];
+  var SUBJECTS = ['dc', 'sz'];
   var KEY = 'exam_review_v2';
   var TNAME = { s: '单选', m: '多选', j: '判断', f: '填空', short: '简答', code: '代码填空' };
   var CIRCLED = ['①', '②', '③', '④', '⑤'];
@@ -38,7 +38,7 @@
   function $(id) { return document.getElementById(id); }
 
   function defSubj() { return { ans: {}, wrong: [], fav: [] }; }
-  function defState() { return { v: 2, theme: '', subject: 'ai', subjects: { ai: defSubj(), dc: defSubj(), sz: defSubj() } }; }
+  function defState() { return { v: 2, theme: '', subject: 'dc', subjects: { dc: defSubj(), sz: defSubj() } }; }
 
   function cleanSubj(s, bank) {
     var out = defSubj();
@@ -960,7 +960,7 @@
     if (!('serviceWorker' in navigator)) return;
     if (!/^https?:$/.test(location.protocol)) return;
     var reg = function () {
-      navigator.serviceWorker.register('sw.js?v=5').catch(function () {});
+      navigator.serviceWorker.register('sw.js?v=6').catch(function () {});
     };
     if (document.readyState === 'complete') reg();
     else window.addEventListener('load', reg);
