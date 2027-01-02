@@ -1,7 +1,7 @@
 {
-  "name": "期末刷题 · 数据采集与形势政策",
+  "name": "期末刷题 · Java、数据采集与形势政策",
   "short_name": "期末刷题",
-  "description": "数据采集与预处理、形势与政策期末复习刷题站",
+  "description": "Java程序设计、数据采集与预处理、形势与政策期末复习刷题站",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",

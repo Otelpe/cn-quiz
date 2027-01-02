@@ -9,6 +9,9 @@
   --mono:ui-monospace,"SF Mono",Consolas,"Cascadia Mono",monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
 }
+html[data-subject="java"]{
+  --accent:#5aa9ff; --accent-2:#3b82e8; --accent-soft:rgba(90,169,255,.16); --accent-ink:#06172c;
+}
 html[data-subject="dc"]{
   --accent:#4bd1bd; --accent-2:#27b49f; --accent-soft:rgba(75,209,189,.15); --accent-ink:#05211d;
 }
@@ -22,6 +25,9 @@ html[data-theme="light"]{
   --ok:#248a5d; --ok-soft:rgba(36,138,93,.11);
   --bad:#c94a50; --bad-soft:rgba(201,74,80,.11);
   --shadow:0 8px 24px rgba(56,45,20,.08);
+}
+html[data-theme="light"][data-subject="java"]{
+  --accent:#2563b8; --accent-2:#1d4f99; --accent-soft:rgba(37,99,184,.10); --accent-ink:#ffffff;
 }
 html[data-theme="light"][data-subject="dc"]{
   --accent:#0d8b78; --accent-2:#0a7464; --accent-soft:rgba(13,139,120,.10); --accent-ink:#ffffff;
@@ -84,6 +90,7 @@ a{color:var(--accent)}
   font-size:13.5px;font-weight:600;color:var(--dim);transition:background .18s ease,color .18s ease;
 }
 .segbtn .sdot{width:7px;height:7px;border-radius:50%;background:var(--faint);flex:none}
+.segbtn[data-subject="java"] .sdot{background:#5aa9ff}
 .segbtn[data-subject="dc"] .sdot{background:#4bd1bd}
 .segbtn[data-subject="sz"] .sdot{background:#f2b84b}
 .segbtn.on{background:var(--accent-soft);color:var(--accent)}
