@@ -1,12 +1,13 @@
-const CACHE = 'exam-review-v7';
+const CACHE = 'exam-review-v8';
 const ASSETS = [
   './',
   './index.html',
-  './app.css?v=7',
-  './app.js?v=7',
-  './data-java.js?v=7',
-  './data-dc.js?v=7',
-  './data-sz.js?v=7',
+  './app.css?v=8',
+  './app.js?v=8',
+  './data-java.js?v=8',
+  './data-java-exam.js?v=8',
+  './data-dc.js?v=8',
+  './data-sz.js?v=8',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png'
